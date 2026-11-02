@@ -5,7 +5,6 @@ import { models } from './models';
 
 @Module({
   imports: [
-    // .env лежит в корне репозитория: его же читает docker compose
     ConfigModule.forRoot({ isGlobal: true, envFilePath: '../.env' }),
     SequelizeModule.forRootAsync({
       inject: [ConfigService],

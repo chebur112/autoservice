@@ -16,7 +16,6 @@ import { OrderServiceItem } from './order-service.model';
 import { OrderStatusHistory } from './order-status-history.model';
 import { User } from './user.model';
 
-// Таблица work_order, а не order: ORDER — зарезервированное слово SQL
 @Table({ tableName: 'work_order', timestamps: false })
 export class WorkOrder extends Model {
   @ForeignKey(() => Booking)

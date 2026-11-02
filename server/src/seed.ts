@@ -19,7 +19,6 @@ import {
   WorkOrder,
 } from './models';
 
-// Логины и пароли тестовых пользователей (попадут в README)
 const SEED_USERS = [
   { username: 'admin', password: 'admin123', role: Role.ADMIN, firstname: 'Алексей', lastname: 'Смирнов', middlename: 'Иванович', phone: '+79140000001' },
   { username: 'receptionist', password: 'reception123', role: Role.RECEPTIONIST, firstname: 'Ольга', lastname: 'Петрова', middlename: 'Сергеевна', phone: '+79140000002' },
@@ -53,7 +52,6 @@ const SEED_SERVICES = [
   { name: 'Заправка кондиционера', price: '3000.00', norm_hours: null, is_active: false },
 ];
 
-// count — остаток до списания в заказы; итоговый остаток считается ниже
 const SEED_PARTS = [
   { name: 'Масло моторное 5W-30, 4 л', article: 'OIL-5W30-4', price: '3200.00', count: 20, is_active: true },
   { name: 'Масляный фильтр', article: 'FLT-OIL-01', price: '650.50', count: 30, is_active: true },
@@ -78,7 +76,6 @@ const SEED_PARTS = [
 interface SeedOrderItem {
   key: string;
   quantity: number;
-  // Если цена задана, позиция добавлена по старому прайсу
   price?: string;
 }
 
@@ -92,12 +89,10 @@ interface SeedOrder {
   linkConfirmedBooking?: boolean;
   services: SeedOrderItem[];
   parts: SeedOrderItem[];
-  // Цепочка смен статуса после accepted: статус и логин того, кто его поставил
   history: { status: OrderStatus; by: string }[];
   photos: string[];
 }
 
-// По одному заказу на каждый из 7 статусов
 const SEED_ORDERS: SeedOrder[] = [
   {
     plate: 'А123ВС38',
@@ -253,7 +248,6 @@ async function createCars(usersByName: Map<string, User>, transaction: Transacti
   return carsByPlate;
 }
 
-// Три заявки в разных статусах. Подтверждённая связана с заказом в статусе accepted
 async function createBookings(
   usersByName: Map<string, User>,
   carsByPlate: Map<string, Car>,
@@ -347,13 +341,11 @@ async function createOrder(
       { transaction },
     );
     totalKopecks += toKopecks(price, item.quantity);
-    // Запчасти отменённого заказа уже возвращены на склад
     if (seed.status !== OrderStatus.CANCELLED) {
       await part.decrement('count', { by: item.quantity, transaction });
     }
   }
 
-  // История: создание заказа и все переходы с шагом в несколько часов
   let changedAt = createdAt;
   await OrderStatusHistory.create(
     {
@@ -403,7 +395,6 @@ async function seed() {
     throw new Error('Сид нельзя запускать при NODE_ENV=production');
   }
 
-  // Контекст приложения подключает БД и создаёт таблицы через sync()
   const app = await NestFactory.createApplicationContext(AppModule, {
     logger: ['error'],
   });

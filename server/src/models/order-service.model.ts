@@ -9,7 +9,6 @@ import {
 import { ServiceItem } from './service.model';
 import { WorkOrder } from './work-order.model';
 
-// Название OrderServiceItem, чтобы не путать с OrdersService из NestJS
 @Table({
   tableName: 'order_service',
   timestamps: false,
@@ -31,7 +30,6 @@ export class OrderServiceItem extends Model {
   })
   declare quantity: number;
 
-  // Цена на момент добавления: изменение прайса не должно менять старые заказы
   @Column({ type: DataType.DECIMAL(10, 2), allowNull: false })
   declare price: string;
 

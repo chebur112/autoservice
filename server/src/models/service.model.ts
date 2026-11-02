@@ -1,7 +1,6 @@
 import { Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';
 import { OrderServiceItem } from './order-service.model';
 
-// Название ServiceItem, чтобы не путать услугу автосервиса с сервисом NestJS
 @Table({ tableName: 'service', timestamps: false })
 export class ServiceItem extends Model {
   @Column({ type: DataType.STRING(100), allowNull: false, unique: true })

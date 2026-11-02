@@ -30,7 +30,6 @@ export class OrderPart extends Model {
   })
   declare quantity: number;
 
-  // Цена на момент добавления: изменение прайса не должно менять старые заказы
   @Column({ type: DataType.DECIMAL(10, 2), allowNull: false })
   declare price: string;
 
