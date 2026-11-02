@@ -1,0 +1,9 @@
+{
+  "name": "autoservice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Вспомогательные команды проекта «Автосервис»",
+  "scripts": {
+    "db:dump": "node scripts/dump-db.mjs"
+  }
+}
