@@ -7,6 +7,7 @@ import { BookingsModule } from './bookings/bookings.module';
 import { CarsModule } from './cars/cars.module';
 import { UPLOADS_DIR } from './common/utils/files';
 import { models } from './models';
+import { OrdersModule } from './orders/orders.module';
 import { PartsModule } from './parts/parts.module';
 import { ServiceItemsModule } from './service-items/service-items.module';
 import { UsersModule } from './users/users.module';
@@ -39,6 +40,7 @@ import { UsersModule } from './users/users.module';
     ServiceItemsModule,
     PartsModule,
     BookingsModule,
+    OrdersModule,
   ],
 })
 export class AppModule {}
