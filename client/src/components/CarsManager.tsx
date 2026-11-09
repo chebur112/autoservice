@@ -7,6 +7,7 @@ import type { Car } from '../types'
 import { fullName } from '../utils/format'
 import { FormField } from './FormField'
 import { LoadState } from './LoadState'
+import { PlateNumber } from './PlateNumber'
 
 const EMPTY = { brand: '', model: '', year: '', plate: '', vin: '' }
 const MAX_YEAR = new Date().getFullYear() + 1
@@ -141,7 +142,9 @@ export function CarsManager({ userId, canAdd }: Props) {
                     {car.brand} {car.model}
                   </td>
                   <td>{car.year}</td>
-                  <td className="nowrap">{car.plate}</td>
+                  <td>
+                    <PlateNumber plate={car.plate} />
+                  </td>
                   <td>{car.vin ?? '—'}</td>
                   {!isClient && !userId && <td>{fullName(car.owner)}</td>}
                   <td>

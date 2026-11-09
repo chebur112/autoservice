@@ -53,9 +53,9 @@ export function Header() {
           {user ? (
             <>
               <span className={styles.name}>
-                {user.firstname} <span className="muted">· {ROLE_LABELS[user.role]}</span>
+                {user.firstname} <span className={styles.role}>· {ROLE_LABELS[user.role]}</span>
               </span>
-              <button type="button" className="secondary" onClick={() => dispatch(logout())}>
+              <button type="button" className={styles.logout} onClick={() => dispatch(logout())}>
                 Выйти
               </button>
             </>

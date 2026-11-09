@@ -1,3 +1,5 @@
+import styles from './LoadState.module.css'
+
 interface Props {
   loading: boolean
   error: string | null
@@ -7,13 +9,23 @@ interface Props {
 
 export function LoadState({ loading, error, empty, emptyText = 'Здесь пока ничего нет' }: Props) {
   if (loading) {
-    return <p className="muted">Загрузка…</p>
+    return (
+      <div className={styles.skeleton} role="status" aria-busy="true" aria-label="Загрузка">
+        <span />
+        <span />
+        <span />
+      </div>
+    )
   }
   if (error) {
-    return <p className="error">{error}</p>
+    return (
+      <p className={styles.error} role="alert">
+        {error}
+      </p>
+    )
   }
   if (empty) {
-    return <p className="muted">{emptyText}</p>
+    return <p className={styles.empty}>{emptyText}</p>
   }
   return null
 }

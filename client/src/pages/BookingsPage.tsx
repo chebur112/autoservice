@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { cancelBooking, confirmBooking, createBooking, getBookings, rejectBooking } from '../api/bookings'
 import { getCars } from '../api/cars'
+import { CarLabel } from '../components/CarLabel'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { StatusBadge } from '../components/StatusBadge'
@@ -100,7 +101,9 @@ export function BookingsPage() {
               {bookings.map((booking) => (
                 <tr key={booking.id}>
                   <td className="nowrap">{formatDateTime(booking.desired_at)}</td>
-                  <td>{carTitle(booking.car)}</td>
+                  <td>
+                    <CarLabel car={booking.car} />
+                  </td>
                   {!isClient && (
                     <td>
                       {fullName(booking.client)}

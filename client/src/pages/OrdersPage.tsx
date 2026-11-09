@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getUsers } from '../api/users'
+import { CarLabel } from '../components/CarLabel'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { Pagination } from '../components/Pagination'
@@ -10,7 +11,7 @@ import { useLoad } from '../hooks/useLoad'
 import { useAppDispatch, useAppSelector } from '../store'
 import { fetchOrders, resetFilters, setFilters, setPage } from '../store/ordersSlice'
 import type { OrderStatus } from '../types'
-import { carTitle, formatDate, formatPrice, fullName } from '../utils/format'
+import { formatDate, formatPrice, fullName } from '../utils/format'
 
 export function OrdersPage() {
   const dispatch = useAppDispatch()
@@ -106,7 +107,9 @@ export function OrdersPage() {
                       <Link to={`/orders/${order.id}`}>№ {order.id}</Link>
                     </td>
                     <td className="nowrap">{formatDate(order.created_at)}</td>
-                    <td>{carTitle(order.car)}</td>
+                    <td>
+                      <CarLabel car={order.car} />
+                    </td>
                     {user.role !== 'client' && <td>{fullName(order.car?.owner)}</td>}
                     {user.role !== 'master' && <td>{fullName(order.master)}</td>}
                     <td>

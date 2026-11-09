@@ -1,7 +1,6 @@
 .progress {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: var(--space-1);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -9,26 +8,80 @@
 }
 
 .progress li {
-  padding: var(--space-2);
-  border-top: 4px solid var(--color-border);
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+  padding: 0 var(--space-1);
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  text-align: center;
   counter-increment: step;
 }
 
 .progress li::before {
-  content: counter(step) '. ';
+  content: counter(step);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.progress li::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: calc(-50% + 14px);
+  width: calc(100% - 28px);
+  height: 2px;
+  background: var(--color-border-strong);
+}
+
+.progress li:first-child::after {
+  display: none;
 }
 
 .progress li.done {
-  border-color: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-ink);
+}
+
+.progress li.done::before {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.progress li.done::after {
+  background: var(--color-ink);
 }
 
 .progress li[aria-current='step'] {
   font-weight: 700;
 }
 
-.cancelled li.done {
-  border-color: var(--color-danger);
+.progress li[aria-current='step']::before {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.cancelled li.done::before {
+  border-color: var(--color-border-strong);
+  background: var(--color-border-strong);
+}
+
+@media (max-width: 520px) {
+  .progress li {
+    font-size: 0;
+  }
+
+  .progress li[aria-current='step'] {
+    font-size: 0.75rem;
+  }
 }

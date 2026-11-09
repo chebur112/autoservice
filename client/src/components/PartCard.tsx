@@ -11,9 +11,9 @@ export function PartCard({ part }: { part: Part }) {
         <div className={styles.noImage}>Нет фото</div>
       )}
       <h3 className={styles.name}>{part.name}</h3>
-      <div className="muted">Артикул: {part.article}</div>
+      <div className={styles.article}>{part.article}</div>
       <div className={styles.footer}>
-        <strong>{formatPrice(part.price)}</strong>
+        <strong className={styles.price}>{formatPrice(part.price)}</strong>
         <span className={part.count > 0 ? styles.inStock : styles.outOfStock}>
           {part.count > 0 ? `В наличии: ${part.count} шт.` : 'Нет в наличии'}
         </span>

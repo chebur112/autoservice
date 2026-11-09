@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { getServices } from '../api/catalog'
 import * as ordersApi from '../api/orders'
 import { getParts } from '../api/parts'
+import { CarLabel } from '../components/CarLabel'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { StatusBadge } from '../components/StatusBadge'
@@ -14,7 +15,7 @@ import { useAction } from '../hooks/useAction'
 import { useLoad } from '../hooks/useLoad'
 import { useAppSelector } from '../store'
 import type { Order } from '../types'
-import { carTitle, formatDateTime, formatPhone, formatPrice, fullName } from '../utils/format'
+import { formatDateTime, formatPhone, formatPrice, fullName } from '../utils/format'
 import styles from './OrderPage.module.css'
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
@@ -48,36 +49,48 @@ export function OrderPage() {
 
   return (
     <div className="stack">
-      <div className={styles.title}>
-        <h1>Заказ-наряд № {order.id}</h1>
+      <header className={styles.sheetHead}>
+        <div>
+          <div className={styles.kicker}>Заказ-наряд</div>
+          <h1 className={styles.number}>№ {String(order.id).padStart(6, '0')}</h1>
+        </div>
         <StatusBadge kind="order" status={order.status} />
-      </div>
+      </header>
       <StatusProgress order={order} />
 
-      <section className={`card ${styles.info}`}>
-        <div>
-          <div className="muted">Клиент</div>
-          {fullName(order.car?.owner)}
-          <div>{order.car?.owner && formatPhone(order.car.owner.phone)}</div>
-        </div>
-        <div>
-          <div className="muted">Автомобиль</div>
-          {carTitle(order.car)}
-          <div>{order.car?.vin && `VIN ${order.car.vin}`}</div>
-        </div>
-        <div>
-          <div className="muted">Мастер</div>
-          {fullName(order.master)}
-        </div>
-        <div>
-          <div className="muted">Создан</div>
-          {formatDateTime(order.created_at)} · {fullName(order.author)}
-          {order.closed_at && <div>Выдан: {formatDateTime(order.closed_at)}</div>}
-        </div>
-        <div className={styles.wide}>
-          <div className="muted">Описание проблемы</div>
-          {order.complaint}
-        </div>
+      <section className={styles.sheet}>
+        <dl className={styles.info}>
+          <div>
+            <dt>Клиент</dt>
+            <dd>
+              {fullName(order.car?.owner)}
+              <div className="muted">{order.car?.owner && formatPhone(order.car.owner.phone)}</div>
+            </dd>
+          </div>
+          <div>
+            <dt>Автомобиль</dt>
+            <dd>
+              <CarLabel car={order.car} />
+              {order.car?.vin && <div className="muted mono">VIN {order.car.vin}</div>}
+            </dd>
+          </div>
+          <div>
+            <dt>Мастер</dt>
+            <dd>{fullName(order.master)}</dd>
+          </div>
+          <div>
+            <dt>Принят</dt>
+            <dd>
+              {formatDateTime(order.created_at)}
+              <div className="muted">{fullName(order.author)}</div>
+              {order.closed_at && <div>Выдан: {formatDateTime(order.closed_at)}</div>}
+            </dd>
+          </div>
+          <div className={styles.wide}>
+            <dt>Описание проблемы</dt>
+            <dd>{order.complaint}</dd>
+          </div>
+        </dl>
       </section>
 
       {actions.length > 0 && (

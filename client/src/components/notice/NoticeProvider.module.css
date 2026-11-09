@@ -11,20 +11,22 @@
   max-width: 420px;
   margin-left: auto;
   padding: var(--space-3) var(--space-4);
+  border-left: 4px solid;
   border-radius: var(--radius);
+  background: var(--color-ink);
   color: #fff;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
 }
 
 .success {
-  background: var(--color-success);
+  border-left-color: #4ade80;
 }
 
 .error {
-  background: var(--color-danger);
+  border-left-color: #f87171;
 }
 
 .close {
+  min-height: 0;
   padding: 0 var(--space-1);
   border: none;
   background: transparent;

@@ -1,46 +1,64 @@
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
   padding: 2px var(--space-2);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .accepted,
 .pending {
-  background: #e3ecf9;
   color: #1d4f99;
 }
 
 .diagnostics {
-  background: #ede4fb;
-  color: #5b2ea6;
+  color: #6b3fb3;
 }
 
 .approval {
-  background: #fff1d6;
-  color: #8a5300;
+  color: #9a5b00;
 }
 
 .in_work {
-  background: #dff3f7;
   color: #0b6375;
 }
 
 .ready,
 .confirmed {
-  background: #def3e1;
-  color: #1f6b28;
+  color: var(--color-success);
 }
 
 .issued {
-  background: #e4e7eb;
-  color: #3e4c59;
+  color: #4a5059;
+}
+
+.issued::before {
+  border-radius: 0;
 }
 
 .cancelled,
 .rejected {
-  background: #fbe3e3;
-  color: #9b1c1c;
+  color: var(--color-danger);
+}
+
+.cancelled::before,
+.rejected::before {
+  width: 9px;
+  height: 2px;
+  border-radius: 0;
 }
