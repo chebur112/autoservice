@@ -49,13 +49,15 @@ export class PartsService {
     return part;
   }
 
-  create(dto: CreatePartDto) {
-    return this.partModel.create({ ...dto });
+  async create(dto: CreatePartDto) {
+    const part = await this.partModel.create({ ...dto });
+    return part.reload();
   }
 
   async update(id: number, dto: UpdatePartDto) {
     const part = await this.findById(id);
-    return part.update(dto);
+    await part.update(dto);
+    return part.reload();
   }
 
   async setImage(id: number, file: Express.Multer.File) {

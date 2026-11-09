@@ -18,13 +18,15 @@ export class ServiceItemsService {
     });
   }
 
-  create(dto: CreateServiceItemDto) {
-    return this.serviceItemModel.create({ ...dto });
+  async create(dto: CreateServiceItemDto) {
+    const item = await this.serviceItemModel.create({ ...dto });
+    return item.reload();
   }
 
   async update(id: number, dto: UpdateServiceItemDto) {
     const item = await this.findById(id);
-    return item.update(dto);
+    await item.update(dto);
+    return item.reload();
   }
 
   async remove(id: number) {
