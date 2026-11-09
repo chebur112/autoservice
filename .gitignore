@@ -8,3 +8,6 @@ coverage/
 server/uploads/**
 !server/uploads/
 !server/uploads/.gitkeep
+
+# Архив для сдачи
+autoservice.zip

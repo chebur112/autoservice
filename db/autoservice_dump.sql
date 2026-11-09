@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict rQq0RhKtJNeohPu0TEg5ODLRLYhp1QA5yLKQIrrcDYPZwkcCE4M6JAj7tZhTMyy
+\restrict aZfOjH0qQb3VqsXqHki1uhIiQtNfc7w7W1nW9nqM7ERS0Xvy6ZBTYg63ZJsiyP3
 
 -- Dumped from database version 16.15 (Debian 16.15-1.pgdg13+2)
 -- Dumped by pg_dump version 16.15 (Debian 16.15-1.pgdg13+2)
@@ -496,9 +496,9 @@ ALTER TABLE ONLY public.work_order ALTER COLUMN id SET DEFAULT nextval('public.w
 --
 
 COPY public.booking (id, user_id, car_id, desired_at, comment, status, reject_reason, created_at) FROM stdin;
-1	6	4	2026-11-05 12:50:43.711+00	Хочу заменить летнюю резину на зимнюю	pending	\N	2026-11-02 12:50:43.711+00
-2	7	5	2026-10-29 12:50:43.716+00	Нужно посмотреть кондиционер	rejected	Услуга временно не оказывается	2026-10-27 12:50:43.716+00
-3	5	1	2026-11-01 12:50:43.718+00	Шумит двигатель после запуска	confirmed	\N	2026-10-31 12:50:43.718+00
+1	6	4	2026-11-12 15:12:18.723+00	Хочу заменить летнюю резину на зимнюю	pending	\N	2026-11-09 15:12:18.723+00
+2	7	5	2026-11-05 15:12:18.73+00	Нужно посмотреть кондиционер	rejected	Услуга временно не оказывается	2026-11-03 15:12:18.73+00
+3	5	1	2026-11-08 15:12:18.732+00	Шумит двигатель после запуска	confirmed	\N	2026-11-07 15:12:18.732+00
 \.
 
 
@@ -537,8 +537,8 @@ COPY public.order_part (id, order_id, part_id, quantity, price) FROM stdin;
 --
 
 COPY public.order_photo (id, order_id, url, uploaded_by, uploaded_at) FROM stdin;
-1	2	/uploads/orders/seed-brake-pads.jpg	3	2026-10-31 15:50:43.725+00
-2	5	/uploads/orders/seed-shock-absorber.jpg	4	2026-10-26 15:50:43.77+00
+1	2	/uploads/orders/seed-brake-pads.jpg	3	2026-11-07 18:12:18.74+00
+2	5	/uploads/orders/seed-shock-absorber.jpg	4	2026-11-02 18:12:18.788+00
 \.
 
 
@@ -565,31 +565,31 @@ COPY public.order_service (id, order_id, service_id, quantity, price) FROM stdin
 --
 
 COPY public.order_status_history (id, order_id, status, changed_by, changed_at) FROM stdin;
-1	1	accepted	2	2026-11-01 12:50:43.719+00
-2	2	accepted	2	2026-10-31 12:50:43.725+00
-3	2	diagnostics	3	2026-10-31 15:50:43.725+00
-4	3	accepted	2	2026-10-30 12:50:43.74+00
-5	3	diagnostics	4	2026-10-30 15:50:43.74+00
-6	3	approval	4	2026-10-30 18:50:43.74+00
-7	4	accepted	1	2026-10-28 12:50:43.758+00
-8	4	diagnostics	3	2026-10-28 15:50:43.758+00
-9	4	approval	3	2026-10-28 18:50:43.758+00
-10	4	in_work	6	2026-10-28 21:50:43.758+00
-11	5	accepted	2	2026-10-26 12:50:43.77+00
-12	5	diagnostics	4	2026-10-26 15:50:43.77+00
-13	5	approval	4	2026-10-26 18:50:43.77+00
-14	5	in_work	7	2026-10-26 21:50:43.77+00
-15	5	ready	4	2026-10-27 00:50:43.77+00
-16	6	accepted	2	2026-10-03 12:50:43.785+00
-17	6	diagnostics	3	2026-10-03 15:50:43.785+00
-18	6	approval	3	2026-10-03 18:50:43.785+00
-19	6	in_work	5	2026-10-03 21:50:43.785+00
-20	6	ready	3	2026-10-04 00:50:43.785+00
-21	6	issued	2	2026-10-04 03:50:43.785+00
-22	7	accepted	2	2026-10-23 12:50:43.801+00
-23	7	diagnostics	4	2026-10-23 15:50:43.801+00
-24	7	approval	4	2026-10-23 18:50:43.801+00
-25	7	cancelled	6	2026-10-23 21:50:43.801+00
+1	1	accepted	2	2026-11-08 15:12:18.734+00
+2	2	accepted	2	2026-11-07 15:12:18.74+00
+3	2	diagnostics	3	2026-11-07 18:12:18.74+00
+4	3	accepted	2	2026-11-06 15:12:18.756+00
+5	3	diagnostics	4	2026-11-06 18:12:18.756+00
+6	3	approval	4	2026-11-06 21:12:18.756+00
+7	4	accepted	1	2026-11-04 15:12:18.774+00
+8	4	diagnostics	3	2026-11-04 18:12:18.774+00
+9	4	approval	3	2026-11-04 21:12:18.774+00
+10	4	in_work	6	2026-11-05 00:12:18.774+00
+11	5	accepted	2	2026-11-02 15:12:18.788+00
+12	5	diagnostics	4	2026-11-02 18:12:18.788+00
+13	5	approval	4	2026-11-02 21:12:18.788+00
+14	5	in_work	7	2026-11-03 00:12:18.788+00
+15	5	ready	4	2026-11-03 03:12:18.788+00
+16	6	accepted	2	2026-10-10 15:12:18.803+00
+17	6	diagnostics	3	2026-10-10 18:12:18.803+00
+18	6	approval	3	2026-10-10 21:12:18.803+00
+19	6	in_work	5	2026-10-11 00:12:18.803+00
+20	6	ready	3	2026-10-11 03:12:18.803+00
+21	6	issued	2	2026-10-11 06:12:18.803+00
+22	7	accepted	2	2026-10-30 15:12:18.821+00
+23	7	diagnostics	4	2026-10-30 18:12:18.821+00
+24	7	approval	4	2026-10-30 21:12:18.821+00
+25	7	cancelled	6	2026-10-31 00:12:18.821+00
 \.
 
 
@@ -644,13 +644,13 @@ COPY public.service (id, name, price, norm_hours, is_active) FROM stdin;
 --
 
 COPY public.users (id, username, password, role, firstname, lastname, middlename, phone) FROM stdin;
-1	admin	$2b$10$dVo3FIjnNyk.Jhxmz0WI6uWtfVk/F2vYxCiXNPfMRTnq/uTti4JPG	admin	Алексей	Смирнов	Иванович	+79140000001
-2	receptionist	$2b$10$pHPvraLGySd4hCc5g21ZDusEGL3hDfWrXoGqULESLTTet3j22HtN6	receptionist	Ольга	Петрова	Сергеевна	+79140000002
-3	master1	$2b$10$lkKK.lLtCuAC/ldIjQUEjOzcSclS2amg5w8/dIKr.WieVPJzXtTzO	master	Игорь	Кузнецов	Павлович	+79140000003
-4	master2	$2b$10$IEPia8.7mAxMWhKzHZPNqeFF0QivTM1cS0P0T17G3UYRUZ0SBAW42	master	Денис	Волков	\N	+79140000004
-5	client1	$2b$10$AvWQlJlbWZ0NlYU9ZYQn6uF27GyO8mzKYkfkywPyYS2kgFqUzH/yS	client	Мария	Соколова	Андреевна	+79140000005
-6	client2	$2b$10$ifajBs1uTzaRRj63ObTqJ.nAfLl.s/s2OkYr6HSRikaKdiookwqPm	client	Николай	Попов	Викторович	+79140000006
-7	client3	$2b$10$aRv7DbAQpMrI92e13pK4Met6YXVMVQu1b96SLCVLcthpHU3upCY0.	client	Анна	Лебедева	\N	+79140000007
+1	admin	$2b$10$W3C9nJFU6p3fNwgla8Ou8OfaXi3a8GMaM3w1yGW1cd4eOcC9XoO4m	admin	Алексей	Смирнов	Иванович	+79140000001
+2	receptionist	$2b$10$21.CYQZNtdEBDnZBKaNSdeLCl2Jv9o3oyLrJR2fkdPS0jC3ORygz6	receptionist	Ольга	Петрова	Сергеевна	+79140000002
+3	master1	$2b$10$I7rjm8zmx8TTSjrdOrZ/nOd5h2drzSXC0rIulnPhSzI/6UXEd195m	master	Игорь	Кузнецов	Павлович	+79140000003
+4	master2	$2b$10$fZWVyeGP4zPOFNcdFfvJJe7qbANKtKv/l04RSkMz1Md8OAP8hX1Vy	master	Денис	Волков	\N	+79140000004
+5	client1	$2b$10$RQl9uy/khbYS2zN4fWOPy.L483T7eb2KkVrOjSuY.yuX2F/sQeUXO	client	Мария	Соколова	Андреевна	+79140000005
+6	client2	$2b$10$xExXhJNAYvmpyl4VyqG8vuntNt0UpZEISabesOUqAYIL4zvrvSHoK	client	Николай	Попов	Викторович	+79140000006
+7	client3	$2b$10$vdGhFhWepxDlx3DNN2kXfujWa3RapzCVQN4G35mSyc2Dxe9HdSX1C	client	Анна	Лебедева	\N	+79140000007
 \.
 
 
@@ -659,13 +659,13 @@ COPY public.users (id, username, password, role, firstname, lastname, middlename
 --
 
 COPY public.work_order (id, booking_id, car_id, master_id, created_by, complaint, status, total, created_at, closed_at) FROM stdin;
-1	3	1	3	2	Посторонний шум в двигателе на холодную	accepted	0.00	2026-11-01 12:50:43.719+00	\N
-2	\N	2	3	2	Скрип при торможении	diagnostics	4690.90	2026-10-31 12:50:43.725+00	\N
-3	\N	3	4	2	Плановое ТО, замена масла и фильтров	approval	6190.50	2026-10-30 12:50:43.74+00	\N
-4	\N	4	3	1	Двигатель троит, плавают обороты	in_work	4621.00	2026-10-28 12:50:43.758+00	\N
-5	\N	5	4	2	Стук в передней подвеске	ready	19201.00	2026-10-26 12:50:43.77+00	\N
-6	\N	1	3	2	Замена ремня ГРМ по регламенту	issued	11000.00	2026-10-03 12:50:43.785+00	2026-10-04 03:50:43.785+00
-7	\N	3	4	2	Замена аккумулятора	cancelled	9400.00	2026-10-23 12:50:43.801+00	\N
+1	3	1	3	2	Посторонний шум в двигателе на холодную	accepted	0.00	2026-11-08 15:12:18.734+00	\N
+2	\N	2	3	2	Скрип при торможении	diagnostics	4690.90	2026-11-07 15:12:18.74+00	\N
+3	\N	3	4	2	Плановое ТО, замена масла и фильтров	approval	6190.50	2026-11-06 15:12:18.756+00	\N
+4	\N	4	3	1	Двигатель троит, плавают обороты	in_work	4621.00	2026-11-04 15:12:18.774+00	\N
+5	\N	5	4	2	Стук в передней подвеске	ready	19201.00	2026-11-02 15:12:18.788+00	\N
+6	\N	1	3	2	Замена ремня ГРМ по регламенту	issued	11000.00	2026-10-10 15:12:18.803+00	2026-10-11 06:12:18.803+00
+7	\N	3	4	2	Замена аккумулятора	cancelled	9400.00	2026-10-30 15:12:18.821+00	\N
 \.
 
 
@@ -997,5 +997,5 @@ ALTER TABLE ONLY public.work_order
 -- PostgreSQL database dump complete
 --
 
-\unrestrict rQq0RhKtJNeohPu0TEg5ODLRLYhp1QA5yLKQIrrcDYPZwkcCE4M6JAj7tZhTMyy
+\unrestrict aZfOjH0qQb3VqsXqHki1uhIiQtNfc7w7W1nW9nqM7ERS0Xvy6ZBTYg63ZJsiyP3
 
