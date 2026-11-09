@@ -12,6 +12,7 @@ import {
   User,
   WorkOrder,
 } from '../models';
+import { OrderItemsService } from './order-items.service';
 import { OrdersController } from './orders.controller';
 import { OrdersService } from './orders.service';
 
@@ -31,6 +32,6 @@ import { OrdersService } from './orders.service';
     ]),
   ],
   controllers: [OrdersController],
-  providers: [OrdersService],
+  providers: [OrdersService, OrderItemsService],
 })
 export class OrdersModule {}
