@@ -28,6 +28,7 @@ export class ServiceItemsController {
   constructor(private readonly serviceItemsService: ServiceItemsService) {}
 
   @ApiOperation({ summary: 'Справочник услуг: активные, администратору — все' })
+  @ApiBearerAuth()
   @UseGuards(OptionalAuthGuard)
   @Get()
   findAll(@CurrentUser() user?: AuthUser) {

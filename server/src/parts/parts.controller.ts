@@ -35,6 +35,7 @@ export class PartsController {
   constructor(private readonly partsService: PartsService) {}
 
   @ApiOperation({ summary: 'Каталог: поиск, фильтры по наличию и цене, пагинация' })
+  @ApiBearerAuth()
   @UseGuards(OptionalAuthGuard)
   @Get()
   findAll(@Query() query: PartsQueryDto, @CurrentUser() user?: AuthUser) {
@@ -42,6 +43,7 @@ export class PartsController {
   }
 
   @ApiOperation({ summary: 'Запчасть по id' })
+  @ApiBearerAuth()
   @UseGuards(OptionalAuthGuard)
   @Get(':id')
   findOne(@Param('id', ParseIdPipe) id: number, @CurrentUser() user?: AuthUser) {
