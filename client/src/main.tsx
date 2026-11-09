@@ -1,0 +1,24 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { Provider } from 'react-redux'
+import { BrowserRouter } from 'react-router-dom'
+import { setUnauthorizedHandler } from './api/client'
+import { App } from './App'
+import { NoticeProvider } from './components/notice/NoticeProvider'
+import { store } from './store'
+import { logout } from './store/authSlice'
+import './styles/global.css'
+
+setUnauthorizedHandler(() => store.dispatch(logout()))
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Provider store={store}>
+      <BrowserRouter>
+        <NoticeProvider>
+          <App />
+        </NoticeProvider>
+      </BrowserRouter>
+    </Provider>
+  </StrictMode>,
+)
