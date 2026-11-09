@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { AuthModule } from './auth/auth.module';
+import { BookingsModule } from './bookings/bookings.module';
 import { CarsModule } from './cars/cars.module';
 import { UPLOADS_DIR } from './common/utils/files';
 import { models } from './models';
@@ -37,6 +38,7 @@ import { UsersModule } from './users/users.module';
     CarsModule,
     ServiceItemsModule,
     PartsModule,
+    BookingsModule,
   ],
 })
 export class AppModule {}
