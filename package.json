@@ -4,6 +4,10 @@
   "private": true,
   "description": "Вспомогательные команды проекта «Автосервис»",
   "scripts": {
-    "db:dump": "node scripts/dump-db.mjs"
+    "db:dump": "node scripts/dump-db.mjs",
+    "test:api": "newman run postman/autoservice.postman_collection.json -e postman/autoservice.postman_environment.json"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3"
   }
 }
