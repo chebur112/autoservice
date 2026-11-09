@@ -6,6 +6,7 @@ import { AppModule } from './app.module';
 import { BookingStatus } from './common/enums/booking-status.enum';
 import { OrderStatus } from './common/enums/order-status.enum';
 import { Role } from './common/enums/role.enum';
+import { calcTotal, PricedItem } from './orders/order-total.util';
 import {
   Booking,
   Car,
@@ -289,10 +290,6 @@ async function createBookings(
   );
 }
 
-function toKopecks(price: string, quantity: number): number {
-  return Math.round(Number(price) * 100) * quantity;
-}
-
 async function createOrder(
   seed: SeedOrder,
   refs: {
@@ -321,7 +318,8 @@ async function createOrder(
     { transaction },
   );
 
-  let totalKopecks = 0;
+  const serviceItems: PricedItem[] = [];
+  const partItems: PricedItem[] = [];
 
   for (const item of seed.services) {
     const service = servicesByName.get(item.key)!;
@@ -330,7 +328,7 @@ async function createOrder(
       { order_id: order.id, service_id: service.id, quantity: item.quantity, price },
       { transaction },
     );
-    totalKopecks += toKopecks(price, item.quantity);
+    serviceItems.push({ price, quantity: item.quantity });
   }
 
   for (const item of seed.parts) {
@@ -340,7 +338,7 @@ async function createOrder(
       { order_id: order.id, part_id: part.id, quantity: item.quantity, price },
       { transaction },
     );
-    totalKopecks += toKopecks(price, item.quantity);
+    partItems.push({ price, quantity: item.quantity });
     if (seed.status !== OrderStatus.CANCELLED) {
       await part.decrement('count', { by: item.quantity, transaction });
     }
@@ -383,7 +381,7 @@ async function createOrder(
 
   await order.update(
     {
-      total: (totalKopecks / 100).toFixed(2),
+      total: calcTotal(serviceItems, partItems),
       closed_at: seed.status === OrderStatus.ISSUED ? changedAt : null,
     },
     { transaction },
