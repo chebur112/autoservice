@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { AuthRequest, JwtPayload } from '../types/auth-user';
+import { AuthRequest, AuthUser, JwtPayload } from '../types/auth-user';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -13,17 +13,23 @@ export class AuthGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthRequest>();
-    const [type, token] = request.headers.authorization?.split(' ') ?? [];
-    if (type !== 'Bearer' || !token) {
-      throw new UnauthorizedException('Требуется авторизация');
-    }
-
-    try {
-      const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
-      request.user = { id: payload.sub, role: payload.role };
-    } catch {
-      throw new UnauthorizedException('Токен недействителен или истёк');
+    request.user = await this.readUser(request);
+    if (!request.user) {
+      throw new UnauthorizedException('Требуется авторизация: токен отсутствует, недействителен или истёк');
     }
     return true;
+  }
+
+  protected async readUser(request: AuthRequest): Promise<AuthUser | undefined> {
+    const [type, token] = request.headers.authorization?.split(' ') ?? [];
+    if (type !== 'Bearer' || !token) {
+      return undefined;
+    }
+    try {
+      const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
+      return { id: payload.sub, role: payload.role };
+    } catch {
+      return undefined;
+    }
   }
 }

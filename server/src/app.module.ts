@@ -2,17 +2,19 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { SequelizeModule } from '@nestjs/sequelize';
-import { join } from 'path';
 import { AuthModule } from './auth/auth.module';
 import { CarsModule } from './cars/cars.module';
+import { UPLOADS_DIR } from './common/utils/files';
 import { models } from './models';
+import { PartsModule } from './parts/parts.module';
+import { ServiceItemsModule } from './service-items/service-items.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, envFilePath: '../.env' }),
     ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'uploads'),
+      rootPath: UPLOADS_DIR,
       serveRoot: '/uploads',
     }),
     SequelizeModule.forRootAsync({
@@ -33,6 +35,8 @@ import { UsersModule } from './users/users.module';
     AuthModule,
     UsersModule,
     CarsModule,
+    ServiceItemsModule,
+    PartsModule,
   ],
 })
 export class AppModule {}

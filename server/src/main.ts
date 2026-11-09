@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
+import { PayloadTooLargeFilter } from './common/filters/payload-too-large.filter';
 import { SequelizeExceptionFilter } from './common/filters/sequelize-exception.filter';
 
 async function bootstrap() {
@@ -10,7 +11,7 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  app.useGlobalFilters(new SequelizeExceptionFilter());
+  app.useGlobalFilters(new SequelizeExceptionFilter(), new PayloadTooLargeFilter());
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Автосервис API')
