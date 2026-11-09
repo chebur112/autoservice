@@ -23,7 +23,7 @@ export class AuthService {
   }
 
   async login({ username, password }: LoginDto) {
-    const user = await this.userModel.findOne({ where: { username } });
+    const user = await this.userModel.unscoped().findOne({ where: { username } });
     if (!user || !(await bcrypt.compare(password, user.password))) {
       throw new UnauthorizedException('Неверный логин или пароль');
     }

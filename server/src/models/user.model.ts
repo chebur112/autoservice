@@ -1,4 +1,4 @@
-import { Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';
+import { Column, DataType, DefaultScope, HasMany, Model, Table } from 'sequelize-typescript';
 import { Role } from '../common/enums/role.enum';
 import { Booking } from './booking.model';
 import { Car } from './car.model';
@@ -6,6 +6,7 @@ import { OrderPhoto } from './order-photo.model';
 import { OrderStatusHistory } from './order-status-history.model';
 import { WorkOrder } from './work-order.model';
 
+@DefaultScope(() => ({ attributes: { exclude: ['password'] } }))
 @Table({ tableName: 'users', timestamps: false })
 export class User extends Model {
   @Column({ type: DataType.STRING(50), allowNull: false, unique: true })
