@@ -3,7 +3,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { join } from 'path';
+import { AuthModule } from './auth/auth.module';
 import { models } from './models';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -27,6 +29,8 @@ import { models } from './models';
         logging: false,
       }),
     }),
+    AuthModule,
+    UsersModule,
   ],
 })
 export class AppModule {}

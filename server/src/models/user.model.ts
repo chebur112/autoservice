@@ -49,4 +49,10 @@ export class User extends Model {
 
   @HasMany(() => OrderPhoto, { foreignKey: 'uploaded_by', onDelete: 'RESTRICT' })
   declare uploadedPhotos: OrderPhoto[];
+
+  toJSON() {
+    const data = super.toJSON();
+    delete data.password;
+    return data;
+  }
 }
