@@ -42,7 +42,11 @@ export function PartsPage() {
 
   return (
     <>
-      <h1>Каталог запчастей</h1>
+      <h1>Запчасти на нашем складе</h1>
+      <p className="muted">
+        Эти запчасти мастер устанавливает при ремонте: наличие и цены актуальны на сегодня. Отдельно запчасти не
+        продаются.
+      </p>
       <form className="filters" onSubmit={applyFilters}>
         <FormField label="Название или артикул">
           <input value={form.search} onChange={(e) => setForm({ ...form, search: e.target.value })} />

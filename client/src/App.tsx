@@ -14,6 +14,7 @@ import { OrderNewPage } from './pages/OrderNewPage'
 import { OrderPage } from './pages/OrderPage'
 import { OrdersPage } from './pages/OrdersPage'
 import { PartsPage } from './pages/PartsPage'
+import { ProfilePage } from './pages/ProfilePage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ServicesPage } from './pages/ServicesPage'
 import { PrivateRoute } from './routes/PrivateRoute'
@@ -46,6 +47,7 @@ export function App() {
 
         <Route element={<PrivateRoute />}>
           <Route path="/cars" element={<CarsPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrderPage />} />
         </Route>

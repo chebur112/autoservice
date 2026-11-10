@@ -4,6 +4,7 @@ import { Provider } from 'react-redux'
 import { BrowserRouter } from 'react-router-dom'
 import { setUnauthorizedHandler } from './api/client'
 import { App } from './App'
+import { ConfirmProvider } from './components/confirm/ConfirmProvider'
 import { NoticeProvider } from './components/notice/NoticeProvider'
 import { store } from './store'
 import { logout } from './store/authSlice'
@@ -17,7 +18,9 @@ createRoot(document.getElementById('root')!).render(
     <Provider store={store}>
       <BrowserRouter>
         <NoticeProvider>
-          <App />
+          <ConfirmProvider>
+            <App />
+          </ConfirmProvider>
         </NoticeProvider>
       </BrowserRouter>
     </Provider>

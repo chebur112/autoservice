@@ -23,6 +23,10 @@ export async function createClient(data: RegisterData) {
   return (await api.post<User>('/users/clients', data)).data
 }
 
+export async function updateClient(id: number, data: Partial<RegisterData>) {
+  return (await api.patch<User>(`/users/clients/${id}`, data)).data
+}
+
 export async function updateUser(id: number, data: Partial<UserData>) {
   return (await api.patch<User>(`/users/${id}`, data)).data
 }

@@ -27,7 +27,11 @@ export function formatDateTime(value: string) {
 export function formatPhone(phone: string) {
   const digits = phone.replace(/\D/g, '')
   const match = digits.match(/^[78](\d{3})(\d{3})(\d{2})(\d{2})$/)
-  return match ? `+7 (${match[1]}) ${match[2]}-${match[3]}-${match[4]}` : phone
+  if (match) {
+    return `+7 (${match[1]}) ${match[2]}-${match[3]}-${match[4]}`
+  }
+  const groups = digits.match(/^(\d{1,3})(\d{3})(\d{3})(\d{2,})$/)
+  return groups ? `+${groups[1]} ${groups[2]} ${groups[3]} ${groups[4]}` : phone
 }
 
 export function fullName(user?: User) {

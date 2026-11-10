@@ -3,6 +3,7 @@ import { api } from './client'
 
 export interface OrdersParams {
   status?: OrderStatus
+  active?: boolean
   masterId?: number
   dateFrom?: string
   dateTo?: string
@@ -15,6 +16,7 @@ export interface CreateOrderData {
   carId?: number
   masterId: number
   complaint: string
+  mileage?: number
 }
 
 export async function getOrders(params: OrdersParams) {
@@ -29,8 +31,12 @@ export async function createOrder(data: CreateOrderData) {
   return (await api.post<Order>('/orders', data)).data
 }
 
-export async function changeOrderStatus(id: number, status: OrderStatus) {
-  return (await api.patch<Order>(`/orders/${id}/status`, { status })).data
+export async function changeOrderStatus(id: number, status: OrderStatus, reason?: string) {
+  return (await api.patch<Order>(`/orders/${id}/status`, { status, reason })).data
+}
+
+export async function setDiagnosis(id: number, diagnosis: string) {
+  return (await api.patch<Order>(`/orders/${id}/diagnosis`, { diagnosis })).data
 }
 
 export async function addOrderService(id: number, serviceId: number, quantity: number) {

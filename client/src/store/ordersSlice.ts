@@ -6,6 +6,7 @@ import type { RootState } from './index'
 
 export interface OrdersFilters {
   status: OrderStatus | ''
+  active: boolean
   masterId: string
   dateFrom: string
   dateTo: string
@@ -26,7 +27,7 @@ const initialState: OrdersState = {
   total: 0,
   pages: 0,
   page: 1,
-  filters: { status: '', masterId: '', dateFrom: '', dateTo: '' },
+  filters: { status: '', active: false, masterId: '', dateFrom: '', dateTo: '' },
   loading: false,
   error: null,
 }
@@ -42,6 +43,7 @@ export const fetchOrders = createAsyncThunk<
       page,
       limit: 10,
       status: filters.status || undefined,
+      active: filters.active || undefined,
       masterId: filters.masterId ? Number(filters.masterId) : undefined,
       dateFrom: filters.dateFrom || undefined,
       dateTo: filters.dateTo ? `${filters.dateTo}T23:59:59` : undefined,

@@ -7,9 +7,10 @@ interface Props {
   value: RegisterData
   errors: UserErrors
   onChange: (value: RegisterData) => void
+  hidePassword?: boolean
 }
 
-export function UserFields({ value, errors, onChange }: Props) {
+export function UserFields({ value, errors, onChange, hidePassword }: Props) {
   const field = (name: keyof RegisterData) => ({
     value: value[name] ?? '',
     onChange: (e: ChangeEvent<HTMLInputElement>) => onChange({ ...value, [name]: e.target.value }),
@@ -20,9 +21,11 @@ export function UserFields({ value, errors, onChange }: Props) {
       <FormField label="Логин" error={errors.username}>
         <input autoComplete="username" {...field('username')} />
       </FormField>
-      <FormField label="Пароль" error={errors.password}>
-        <input type="password" autoComplete="new-password" {...field('password')} />
-      </FormField>
+      {!hidePassword && (
+        <FormField label="Пароль" error={errors.password}>
+          <input type="password" autoComplete="new-password" {...field('password')} />
+        </FormField>
+      )}
       <FormField label="Фамилия" error={errors.lastname}>
         <input {...field('lastname')} />
       </FormField>

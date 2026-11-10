@@ -6,6 +6,7 @@ import { useLoad } from '../hooks/useLoad'
 import { useAppSelector } from '../store'
 import type { Car } from '../types'
 import { fullName } from '../utils/format'
+import { useConfirm } from './confirm/ConfirmContext'
 import { FormField } from './FormField'
 import { LoadState } from './LoadState'
 import { PlateNumber } from './PlateNumber'
@@ -23,6 +24,7 @@ export function CarsManager({ userId, canAdd }: Props) {
   const isClient = user.role === 'client'
   const { data: cars, loading, error, reload } = useLoad(() => getCars(userId), [userId])
   const { busy, run } = useAction()
+  const confirm = useConfirm()
   const [form, setForm] = useState(EMPTY)
   const listId = useId()
   const [editId, setEditId] = useState<number | null>(null)
@@ -74,7 +76,13 @@ export function CarsManager({ userId, canAdd }: Props) {
   }
 
   async function remove(car: Car) {
-    if (!window.confirm(`Удалить автомобиль ${car.brand} ${car.model} (${car.plate})?`)) {
+    const answer = await confirm({
+      title: 'Удалить автомобиль?',
+      message: `${car.brand} ${car.model}, ${car.plate}. Действие нельзя отменить.`,
+      confirmLabel: 'Удалить',
+      danger: true,
+    })
+    if (answer === null) {
       return
     }
     if (await run(() => deleteCar(car.id), 'Автомобиль удалён')) {

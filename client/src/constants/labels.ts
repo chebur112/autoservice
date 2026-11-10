@@ -32,11 +32,3 @@ export const ORDER_FLOW: OrderStatus[] = [
   'ready',
   'issued',
 ]
-
-export const ACTIVE_ORDER_STATUSES: OrderStatus[] = [
-  'accepted',
-  'diagnostics',
-  'approval',
-  'in_work',
-  'ready',
-]

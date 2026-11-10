@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { createUser, deleteUser, getUsers, updateUser } from '../api/users'
+import { useConfirm } from '../components/confirm/ConfirmContext'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { Pagination } from '../components/Pagination'
@@ -24,9 +25,15 @@ export function AdminUsersPage() {
     [query],
   )
   const { busy, run } = useAction()
+  const confirm = useConfirm()
 
   async function changeRole(user: User, role: Role) {
-    if (window.confirm(`Сменить роль пользователя ${user.username} на «${ROLE_LABELS[role]}»?`)) {
+    const answer = await confirm({
+      title: 'Сменить роль?',
+      message: `${user.username}: «${ROLE_LABELS[user.role]}» → «${ROLE_LABELS[role]}». Права изменятся сразу.`,
+      confirmLabel: 'Сменить роль',
+    })
+    if (answer !== null) {
       if (await run(() => updateUser(user.id, { role }), 'Роль изменена')) {
         reload()
       }
@@ -34,7 +41,13 @@ export function AdminUsersPage() {
   }
 
   async function remove(user: User) {
-    if (window.confirm(`Удалить пользователя ${user.username}? Действие нельзя отменить.`)) {
+    const answer = await confirm({
+      title: `Удалить пользователя ${user.username}?`,
+      message: 'Действие нельзя отменить.',
+      confirmLabel: 'Удалить',
+      danger: true,
+    })
+    if (answer !== null) {
       if (await run(() => deleteUser(user.id), 'Пользователь удалён')) {
         reload()
       }

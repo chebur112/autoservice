@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getUsers } from '../api/users'
 import { CarLabel } from '../components/CarLabel'
@@ -6,7 +6,7 @@ import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { Pagination } from '../components/Pagination'
 import { StatusBadge } from '../components/StatusBadge'
-import { ACTIVE_ORDER_STATUSES, ORDER_STATUS_LABELS } from '../constants/labels'
+import { ORDER_STATUS_LABELS } from '../constants/labels'
 import { useLoad } from '../hooks/useLoad'
 import { useAppDispatch, useAppSelector } from '../store'
 import { fetchOrders, resetFilters, setFilters, setPage } from '../store/ordersSlice'
@@ -18,17 +18,22 @@ export function OrdersPage() {
   const user = useAppSelector((state) => state.auth.user)!
   const { items, total, page, pages, filters, loading, error } = useAppSelector((state) => state.orders)
   const isStaff = user.role === 'receptionist' || user.role === 'admin'
-  const [activeOnly, setActiveOnly] = useState(user.role === 'master')
   const { data: masters } = useLoad(
     () => (isStaff ? getUsers({ role: 'master', limit: 50 }) : Promise.resolve(null)),
     [isStaff],
   )
 
   useEffect(() => {
+    if (user.role === 'master') {
+      dispatch(setFilters({ active: true }))
+    }
+  }, [dispatch, user.role])
+
+  useEffect(() => {
     void dispatch(fetchOrders())
   }, [dispatch, filters, page])
 
-  const visible = activeOnly ? items.filter((order) => ACTIVE_ORDER_STATUSES.includes(order.status)) : items
+  const visible = items
 
   return (
     <div className="stack">
@@ -71,7 +76,11 @@ export function OrdersPage() {
         </FormField>
         {user.role === 'master' && (
           <label className="actions">
-            <input type="checkbox" checked={activeOnly} onChange={(e) => setActiveOnly(e.target.checked)} />
+            <input
+              type="checkbox"
+              checked={filters.active}
+              onChange={(e) => dispatch(setFilters({ active: e.target.checked }))}
+            />
             Только активные
           </label>
         )}

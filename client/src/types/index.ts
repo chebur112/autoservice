@@ -61,6 +61,7 @@ export interface Booking {
   created_at: string
   car?: Car
   client?: User
+  order?: { id: number } | null
 }
 
 export interface OrderServiceLine {
@@ -100,6 +101,9 @@ export interface Order {
   master_id: number
   created_by: number
   complaint: string
+  mileage: number | null
+  diagnosis: string | null
+  cancel_reason: string | null
   status: OrderStatus
   total: string
   created_at: string
@@ -111,6 +115,14 @@ export interface Order {
   parts?: OrderPartLine[]
   photos?: OrderPhoto[]
   history?: OrderHistoryItem[]
+  actions?: OrderActions
+}
+
+export interface OrderActions {
+  transitions: OrderStatus[]
+  canEditItems: boolean
+  canUploadPhoto: boolean
+  canDeletePhoto: boolean
 }
 
 export interface Page<T> {

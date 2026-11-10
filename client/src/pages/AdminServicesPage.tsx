@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { createService, deleteService, getServices, updateService } from '../api/catalog'
+import { useConfirm } from '../components/confirm/ConfirmContext'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { useAction } from '../hooks/useAction'
@@ -12,6 +13,7 @@ const EMPTY = { name: '', price: '', normHours: '' }
 export function AdminServicesPage() {
   const { data, loading, error, reload } = useLoad(getServices, [])
   const { busy, run } = useAction()
+  const confirm = useConfirm()
   const [form, setForm] = useState(EMPTY)
   const [editId, setEditId] = useState<number | null>(null)
   const [formError, setFormError] = useState('')
@@ -33,6 +35,18 @@ export function AdminServicesPage() {
       return true
     }
     return false
+  }
+
+  async function remove(id: number, name: string) {
+    const answer = await confirm({
+      title: `Удалить услугу «${name}»?`,
+      message: 'Если услуга уже есть в заказах, удалить её нельзя — снимите отметку «Активна».',
+      confirmLabel: 'Удалить',
+      danger: true,
+    })
+    if (answer !== null) {
+      await act(() => deleteService(id), 'Услуга удалена')
+    }
   }
 
   async function submit(event: FormEvent) {
@@ -132,8 +146,7 @@ export function AdminServicesPage() {
                         className="danger"
                         disabled={busy}
                         onClick={() =>
-                          window.confirm(`Удалить услугу «${service.name}»?`) &&
-                          act(() => deleteService(service.id), 'Услуга удалена')
+                          remove(service.id, service.name)
                         }
                       >
                         Удалить

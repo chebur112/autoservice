@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { createPart, deletePart, getParts, updatePart, uploadPartImage } from '../api/parts'
+import { useConfirm } from '../components/confirm/ConfirmContext'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { Pagination } from '../components/Pagination'
@@ -22,6 +23,7 @@ export function AdminPartsPage() {
     [query],
   )
   const { busy, run } = useAction()
+  const confirm = useConfirm()
   const [form, setForm] = useState(EMPTY)
   const [editId, setEditId] = useState<number | null>(null)
   const [formError, setFormError] = useState('')
@@ -75,6 +77,18 @@ export function AdminPartsPage() {
       return
     }
     void act(() => uploadPartImage(part.id, file), 'Фото загружено')
+  }
+
+  async function remove(id: number, name: string) {
+    const answer = await confirm({
+      title: `Удалить запчасть «${name}»?`,
+      message: 'Если запчасть уже есть в заказах, удалить её нельзя — снимите отметку «Активна».',
+      confirmLabel: 'Удалить',
+      danger: true,
+    })
+    if (answer !== null) {
+      await act(() => deletePart(id), 'Запчасть удалена')
+    }
   }
 
   function find(event: FormEvent) {
@@ -182,8 +196,7 @@ export function AdminPartsPage() {
                           className="danger"
                           disabled={busy}
                           onClick={() =>
-                            window.confirm(`Удалить запчасть «${part.name}»?`) &&
-                            act(() => deletePart(part.id), 'Запчасть удалена')
+                            remove(part.id, part.name)
                           }
                         >
                           Удалить

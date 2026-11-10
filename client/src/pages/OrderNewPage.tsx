@@ -6,6 +6,7 @@ import { createOrder } from '../api/orders'
 import { getUsers } from '../api/users'
 import { FormField } from '../components/FormField'
 import { useAction } from '../hooks/useAction'
+import { useDebounced } from '../hooks/useDebounced'
 import { useLoad } from '../hooks/useLoad'
 import { carTitle, formatDateTime, fullName } from '../utils/format'
 
@@ -20,15 +21,18 @@ export function OrderNewPage() {
     carId: '',
     masterId: '',
     complaint: '',
+    mileage: '',
   })
   const [formError, setFormError] = useState('')
   const { busy, run } = useAction()
 
-  const { data: bookings } = useLoad(() => getBookings({ status: 'confirmed' }), [])
+  const { data: bookingsPage } = useLoad(() => getBookings({ status: 'confirmed', limit: 50 }), [])
+  const bookings = bookingsPage?.items.filter((booking) => !booking.order)
+  const clientSearch = useDebounced(form.clientSearch.trim())
   const { data: masters } = useLoad(() => getUsers({ role: 'master', limit: 50 }), [])
   const { data: clients } = useLoad(
-    () => getUsers({ role: 'client', search: form.clientSearch || undefined, limit: 50 }),
-    [form.clientSearch],
+    () => getUsers({ role: 'client', search: clientSearch || undefined, limit: 20 }),
+    [clientSearch],
   )
   const { data: cars } = useLoad(
     () => (form.clientId ? getCars(Number(form.clientId)) : Promise.resolve([])),
@@ -51,6 +55,11 @@ export function OrderNewPage() {
       )
       return
     }
+    const mileage = form.mileage ? Number(form.mileage) : undefined
+    if (mileage !== undefined && (!Number.isInteger(mileage) || mileage < 0)) {
+      setFormError('Пробег — целое число километров, не меньше 0')
+      return
+    }
     setFormError('')
     const result: { id?: number } = {}
     await run(async () => {
@@ -59,6 +68,7 @@ export function OrderNewPage() {
         carId: mode === 'direct' ? Number(form.carId) : undefined,
         masterId: Number(form.masterId),
         complaint: form.complaint.trim(),
+        mileage,
       })
       result.id = order.id
     }, 'Заказ-наряд создан')
@@ -142,6 +152,15 @@ export function OrderNewPage() {
           </select>
         </FormField>
       </div>
+      <FormField label="Пробег, км">
+        <input
+          type="number"
+          min="0"
+          inputMode="numeric"
+          value={form.mileage}
+          onChange={(e) => setForm({ ...form, mileage: e.target.value })}
+        />
+      </FormField>
       <FormField label="Описание проблемы">
         <textarea rows={3} value={form.complaint} onChange={(e) => setForm({ ...form, complaint: e.target.value })} />
       </FormField>

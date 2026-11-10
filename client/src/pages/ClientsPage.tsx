@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { createClient, getUsers } from '../api/users'
+import { createClient, getUsers, updateClient } from '../api/users'
 import { CarsManager } from '../components/CarsManager'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
@@ -17,6 +17,7 @@ export function ClientsPage() {
   const [query, setQuery] = useState({ search: '', page: 1 })
   const [selected, setSelected] = useState<User | null>(null)
   const [showForm, setShowForm] = useState(false)
+  const [editing, setEditing] = useState<User | null>(null)
   const { data, loading, error, reload } = useLoad(
     () => getUsers({ role: 'client', search: query.search || undefined, page: query.page, limit: 10 }),
     [query],
@@ -44,12 +45,30 @@ export function ClientsPage() {
 
       {showForm && (
         <ClientForm
-          onCreated={(client) => {
+          onSaved={(client) => {
             setShowForm(false)
             setSelected(client)
             reload()
           }}
         />
+      )}
+
+      {editing && (
+        <section className="stack">
+          <h2>Данные клиента: {fullName(editing)}</h2>
+          <ClientForm
+            key={editing.id}
+            client={editing}
+            onCancel={() => setEditing(null)}
+            onSaved={(client) => {
+              setEditing(null)
+              if (selected?.id === client.id) {
+                setSelected(client)
+              }
+              reload()
+            }}
+          />
+        </section>
       )}
 
       <LoadState loading={loading} error={error} empty={data?.items.length === 0} emptyText="Клиенты не найдены" />
@@ -72,9 +91,14 @@ export function ClientsPage() {
                     <td>{client.username}</td>
                     <td className="nowrap">{formatPhone(client.phone)}</td>
                     <td>
-                      <button type="button" className="secondary" onClick={() => setSelected(client)}>
-                        Автомобили
-                      </button>
+                      <div className="actions">
+                        <button type="button" className="secondary" onClick={() => setSelected(client)}>
+                          Автомобили
+                        </button>
+                        <button type="button" className="secondary" onClick={() => setEditing(client)}>
+                          Изменить
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -95,34 +119,55 @@ export function ClientsPage() {
   )
 }
 
-function ClientForm({ onCreated }: { onCreated: (client: User) => void }) {
-  const [form, setForm] = useState(EMPTY_USER)
+interface ClientFormProps {
+  client?: User
+  onSaved: (client: User) => void
+  onCancel?: () => void
+}
+
+function ClientForm({ client, onSaved, onCancel }: ClientFormProps) {
+  const [form, setForm] = useState(
+    client
+      ? { ...EMPTY_USER, username: client.username, firstname: client.firstname, lastname: client.lastname, middlename: client.middlename ?? '', phone: client.phone }
+      : EMPTY_USER,
+  )
   const [errors, setErrors] = useState<UserErrors>({})
   const { busy, run } = useAction()
 
   async function submit(event: FormEvent) {
     event.preventDefault()
     const data = cleanUser(form)
-    const found = validateUser(data)
+    const found = validateUser(data, !client)
     setErrors(found)
     if (Object.keys(found).length > 0) {
       return
     }
     const result: { client?: User } = {}
-    await run(async () => {
-      result.client = await createClient(data)
-    }, 'Клиент зарегистрирован')
+    await run(
+      async () => {
+        const { password, ...profile } = data
+        result.client = client ? await updateClient(client.id, profile) : await createClient({ ...profile, password })
+      },
+      client ? 'Данные клиента сохранены' : 'Клиент зарегистрирован',
+    )
     if (result.client) {
-      onCreated(result.client)
+      onSaved(result.client)
     }
   }
 
   return (
     <form className="card formGrid" onSubmit={submit} noValidate>
-      <UserFields value={form} errors={errors} onChange={setForm} />
-      <button type="submit" disabled={busy}>
-        Зарегистрировать
-      </button>
+      <UserFields value={form} errors={errors} onChange={setForm} hidePassword={Boolean(client)} />
+      <div className="actions">
+        <button type="submit" disabled={busy}>
+          {client ? 'Сохранить' : 'Зарегистрировать'}
+        </button>
+        {onCancel && (
+          <button type="button" className="secondary" onClick={onCancel}>
+            Отмена
+          </button>
+        )}
+      </div>
     </form>
   )
 }
