@@ -7,6 +7,7 @@ import { Role } from '../common/enums/role.enum';
 import { AuthUser } from '../common/types/auth-user';
 import { User } from '../models';
 import { CreateClientDto } from './dto/create-client.dto';
+import { UpdateClientDto } from './dto/update-client.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersQueryDto } from './dto/users-query.dto';
 
@@ -41,13 +42,27 @@ export class UsersService {
     return this.userModel.create({ ...dto, password, role });
   }
 
-  async update(id: number, dto: UpdateUserDto) {
+  async update(id: number, dto: UpdateUserDto, currentUser: AuthUser) {
+    if (id === currentUser.id && dto.role && dto.role !== Role.ADMIN) {
+      throw new ConflictException('Нельзя снять с себя роль администратора');
+    }
     const user = await this.findById(id);
     const password = dto.password && (await bcrypt.hash(dto.password, 10));
     return user.update({ ...dto, ...(password && { password }) });
   }
 
-  async remove(id: number) {
+  async updateClient(id: number, dto: UpdateClientDto) {
+    const user = await this.findById(id);
+    if (user.role !== Role.CLIENT) {
+      throw new NotFoundException('Клиент не найден');
+    }
+    return user.update(dto);
+  }
+
+  async remove(id: number, currentUser: AuthUser) {
+    if (id === currentUser.id) {
+      throw new ConflictException('Нельзя удалить собственную учётную запись');
+    }
     const user = await this.findById(id);
     await user.destroy();
   }

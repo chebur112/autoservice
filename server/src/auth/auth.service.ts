@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/sequelize';
 import * as bcrypt from 'bcrypt';
@@ -7,7 +7,9 @@ import { JwtPayload } from '../common/types/auth-user';
 import { User } from '../models';
 import { CreateClientDto } from '../users/dto/create-client.dto';
 import { UsersService } from '../users/users.service';
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { LoginDto } from './dto/login.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Injectable()
 export class AuthService {
@@ -36,6 +38,19 @@ export class AuthService {
       throw new UnauthorizedException('Пользователь не найден');
     }
     return user;
+  }
+
+  async updateProfile(id: number, dto: UpdateProfileDto) {
+    const user = await this.me(id);
+    return user.update(dto);
+  }
+
+  async changePassword(id: number, { currentPassword, newPassword }: ChangePasswordDto) {
+    const user = await this.userModel.unscoped().findByPk(id);
+    if (!user || !(await bcrypt.compare(currentPassword, user.password))) {
+      throw new BadRequestException('Текущий пароль указан неверно');
+    }
+    await user.update({ password: await bcrypt.hash(newPassword, 10) });
   }
 
   private async buildResponse(user: User) {

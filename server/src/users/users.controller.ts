@@ -20,6 +20,7 @@ import { ParseIdPipe } from '../common/pipes/parse-id.pipe';
 import { AuthUser } from '../common/types/auth-user';
 import { CreateClientDto } from './dto/create-client.dto';
 import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateClientDto } from './dto/update-client.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersQueryDto } from './dto/users-query.dto';
 import { UsersService } from './users.service';
@@ -53,18 +54,29 @@ export class UsersController {
     return this.usersService.create(dto, Role.CLIENT);
   }
 
+  @ApiOperation({ summary: 'Изменение данных клиента приёмщиком' })
+  @Roles(Role.RECEPTIONIST, Role.ADMIN)
+  @Patch('clients/:id')
+  updateClient(@Param('id', ParseIdPipe) id: number, @Body() dto: UpdateClientDto) {
+    return this.usersService.updateClient(id, dto);
+  }
+
   @ApiOperation({ summary: 'Изменение пользователя, в том числе роли' })
   @Roles(Role.ADMIN)
   @Patch(':id')
-  update(@Param('id', ParseIdPipe) id: number, @Body() dto: UpdateUserDto) {
-    return this.usersService.update(id, dto);
+  update(
+    @Param('id', ParseIdPipe) id: number,
+    @Body() dto: UpdateUserDto,
+    @CurrentUser() user: AuthUser,
+  ) {
+    return this.usersService.update(id, dto, user);
   }
 
   @ApiOperation({ summary: 'Удаление пользователя' })
   @Roles(Role.ADMIN)
   @HttpCode(204)
   @Delete(':id')
-  remove(@Param('id', ParseIdPipe) id: number) {
-    return this.usersService.remove(id);
+  remove(@Param('id', ParseIdPipe) id: number, @CurrentUser() user: AuthUser) {
+    return this.usersService.remove(id, user);
   }
 }

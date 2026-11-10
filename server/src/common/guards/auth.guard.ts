@@ -5,6 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { User } from '../../models';
 import { AuthRequest, AuthUser, JwtPayload } from '../types/auth-user';
 
 @Injectable()
@@ -25,11 +26,13 @@ export class AuthGuard implements CanActivate {
     if (type !== 'Bearer' || !token) {
       return undefined;
     }
+    let payload: JwtPayload;
     try {
-      const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
-      return { id: payload.sub, role: payload.role };
+      payload = await this.jwtService.verifyAsync<JwtPayload>(token);
     } catch {
       return undefined;
     }
+    const user = await User.findByPk(payload.sub);
+    return user ? { id: user.id, role: user.role } : undefined;
   }
 }

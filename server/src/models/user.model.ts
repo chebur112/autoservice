@@ -1,3 +1,4 @@
+import { ApiHideProperty } from '@nestjs/swagger';
 import { Column, DataType, DefaultScope, HasMany, Model, Table } from 'sequelize-typescript';
 import { Role } from '../common/enums/role.enum';
 import { Booking } from './booking.model';
@@ -12,6 +13,7 @@ export class User extends Model {
   @Column({ type: DataType.STRING(50), allowNull: false, unique: true })
   declare username: string;
 
+  @ApiHideProperty()
   @Column({ type: DataType.STRING(150), allowNull: false })
   declare password: string;
 
