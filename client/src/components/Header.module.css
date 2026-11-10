@@ -1,7 +1,6 @@
 .header {
-  border-bottom: 4px solid var(--color-accent);
-  background: var(--color-ink);
-  color: #e6e3dc;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .inner {
@@ -18,24 +17,15 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  color: #fff;
+  color: var(--color-ink);
+  font-size: 1.2rem;
   font-weight: 800;
-  font-size: 1.1rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
-.logo::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  background: var(--color-signal);
-  transform: rotate(45deg);
-}
-
 .logo:hover {
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .nav {
@@ -46,54 +36,55 @@
 }
 
 .link {
-  padding: var(--space-1) var(--space-2);
-  border-bottom: 2px solid transparent;
-  color: #d0ccc4;
+  padding: 6px var(--space-2) 4px;
+  border-radius: 5px;
+  color: var(--color-ink);
+  font-weight: 600;
   text-decoration: none;
 }
 
 .link:hover {
-  border-bottom-color: #8c8a85;
-  color: #fff;
+  background: var(--color-sunken);
+  color: var(--color-ink);
 }
 
-.active {
-  border-bottom-color: var(--color-signal);
+.active,
+.active:hover {
+  background: var(--color-sign);
+  box-shadow: inset 0 0 0 2px var(--color-sign), inset 0 0 0 3px #fff;
   color: #fff;
-  font-weight: 600;
 }
 
 .user {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-3);
   align-items: center;
 }
 
 .name {
-  white-space: nowrap;
+  display: grid;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: right;
 }
 
 .role {
-  color: #a8a49c;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
 }
 
 .logout {
-  min-height: 32px;
+  min-height: 34px;
   padding: var(--space-1) var(--space-3);
-  border: 1px solid #6b6964;
-  background: transparent;
-  color: #e6e3dc;
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .logout:hover:not(:disabled) {
-  border-color: #fff;
-  background: transparent;
-  color: #fff;
-}
-
-.header a:focus-visible,
-.header button:focus-visible {
-  outline-color: var(--color-signal);
+  border-color: var(--color-ink);
+  background: var(--color-sunken);
 }
 
 @media (max-width: 760px) {
@@ -104,9 +95,8 @@
   .nav {
     order: 3;
     flex-basis: 100%;
-    gap: 0 var(--space-1);
     padding-top: var(--space-2);
-    border-top: 1px solid #3a3f45;
+    border-top: 1px solid var(--color-border);
   }
 
   .name {

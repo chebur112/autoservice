@@ -3,6 +3,7 @@ import { ROLE_LABELS } from '../constants/labels'
 import { logout } from '../store/authSlice'
 import { useAppDispatch, useAppSelector } from '../store'
 import type { Role } from '../types'
+import { ServiceSign } from './ServiceSign'
 import styles from './Header.module.css'
 
 interface NavItem {
@@ -35,6 +36,7 @@ export function Header() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <NavLink to="/" className={styles.logo}>
+          <ServiceSign size={36} />
           Автосервис
         </NavLink>
         <nav className={styles.nav} aria-label="Основная навигация">
@@ -53,7 +55,8 @@ export function Header() {
           {user ? (
             <>
               <span className={styles.name}>
-                {user.firstname} <span className={styles.role}>· {ROLE_LABELS[user.role]}</span>
+                {user.firstname}
+                <span className={styles.role}>{ROLE_LABELS[user.role]}</span>
               </span>
               <button type="button" className={styles.logout} onClick={() => dispatch(logout())}>
                 Выйти

@@ -12,7 +12,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className={styles.footer}>
-        © {YEAR} Автосервис · курсовой проект
+        © {YEAR} Автосервис. Учебный проект
       </footer>
     </div>
   )

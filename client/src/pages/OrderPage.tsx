@@ -51,8 +51,7 @@ export function OrderPage() {
     <div className="stack">
       <header className={styles.sheetHead}>
         <div>
-          <div className={styles.kicker}>Заказ-наряд</div>
-          <h1 className={styles.number}>№ {String(order.id).padStart(6, '0')}</h1>
+          <h1 className={styles.number}>Заказ-наряд №&nbsp;{String(order.id).padStart(6, '0')}</h1>
         </div>
         <StatusBadge kind="order" status={order.status} />
       </header>
@@ -71,7 +70,7 @@ export function OrderPage() {
             <dt>Автомобиль</dt>
             <dd>
               <CarLabel car={order.car} />
-              {order.car?.vin && <div className="muted mono">VIN {order.car.vin}</div>}
+              {order.car?.vin && <div className="muted">VIN {order.car.vin}</div>}
             </dd>
           </div>
           <div>

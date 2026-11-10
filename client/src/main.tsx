@@ -7,6 +7,7 @@ import { App } from './App'
 import { NoticeProvider } from './components/notice/NoticeProvider'
 import { store } from './store'
 import { logout } from './store/authSlice'
+import '@fontsource-variable/overpass'
 import './styles/global.css'
 
 setUnauthorizedHandler(() => store.dispatch(logout()))

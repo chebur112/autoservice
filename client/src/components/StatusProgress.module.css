@@ -14,7 +14,7 @@
   justify-items: center;
   padding: 0 var(--space-1);
   color: var(--color-muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   text-align: center;
   counter-increment: step;
 }
@@ -24,22 +24,21 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius);
   background: var(--color-surface);
-  font-family: var(--font-mono);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .progress li::after {
   content: '';
   position: absolute;
-  top: 13px;
-  left: calc(-50% + 14px);
-  width: calc(100% - 28px);
-  height: 2px;
+  top: 14px;
+  left: calc(-50% + 15px);
+  width: calc(100% - 30px);
+  height: 3px;
   background: var(--color-border-strong);
 }
 
@@ -52,27 +51,29 @@
 }
 
 .progress li.done::before {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
+  border-color: var(--color-sign);
+  background: var(--color-sign);
   color: #fff;
 }
 
 .progress li.done::after {
-  background: var(--color-ink);
+  background: var(--color-sign);
 }
 
 .progress li[aria-current='step'] {
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .progress li[aria-current='step']::before {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--color-sign);
 }
 
 .cancelled li.done::before {
   border-color: var(--color-border-strong);
+  background: var(--color-border-strong);
+}
+
+.cancelled li.done::after {
   background: var(--color-border-strong);
 }
 

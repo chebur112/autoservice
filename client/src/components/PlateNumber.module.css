@@ -2,30 +2,29 @@
   display: inline-flex;
   align-items: stretch;
   border: 2px solid var(--color-ink);
-  border-radius: 3px;
+  border-radius: 4px;
   background: #fff;
   color: var(--color-ink);
-  font-family: var(--font-mono);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
 }
 
 .main {
-  padding: 3px 6px;
-  font-size: 0.9rem;
+  padding: 4px 6px 2px;
+  font-size: 0.95rem;
   letter-spacing: 0.04em;
 }
 
 .region {
   display: grid;
   place-items: center;
-  padding: 2px 4px;
+  padding: 2px 4px 1px;
   border-left: 2px solid var(--color-ink);
   font-size: 0.75rem;
 }
 
 .rus {
   font-size: 0.45rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }

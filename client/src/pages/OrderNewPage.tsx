@@ -88,7 +88,7 @@ export function OrderNewPage() {
               <option value="">Выберите</option>
               {bookings?.map((booking) => (
                 <option key={booking.id} value={booking.id}>
-                  {formatDateTime(booking.desired_at)} · {fullName(booking.client)} · {carTitle(booking.car)}
+                  {formatDateTime(booking.desired_at)}, {fullName(booking.client)}, {carTitle(booking.car)}
                 </option>
               ))}
             </select>

@@ -4,14 +4,12 @@
 }
 
 .label {
-  color: var(--color-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .error {
   color: var(--color-danger);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
