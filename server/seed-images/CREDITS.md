@@ -24,3 +24,4 @@
 | `TMG-BLT-01.jpg` | Ремень ГРМ | [Timing belt.jpg](https://commons.wikimedia.org/wiki/File:Timing_belt.jpg) | Cain | [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0) |
 | `TMG-RLR-01.jpg` | Ролик натяжной ГРМ | [Keilrippenriemen Servopumpe Spannrollen VW T4 IMG 20160922 135213.jpg](https://commons.wikimedia.org/wiki/File:Keilrippenriemen_Servopumpe_Spannrollen_VW_T4_IMG_20160922_135213.jpg) | Hans Haase | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `WPR-01.jpg` | Щётка стеклоочистителя | [Man holding a windscreen wiper.jpg](https://commons.wikimedia.org/wiki/File:Man_holding_a_windscreen_wiper.jpg) | ShiberuInupreza | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `orders/brake-pads.jpg` | Фото повреждения в заказе «Скрип при торможении» | [Wornout brake pad.jpg](https://commons.wikimedia.org/wiki/File:Wornout_brake_pad.jpg) | Sarang | Public domain |

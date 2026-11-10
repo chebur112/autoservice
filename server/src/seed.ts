@@ -89,6 +89,9 @@ interface SeedOrder {
   master: string;
   author: string;
   complaint: string;
+  mileage: number;
+  diagnosis?: string;
+  cancelReason?: string;
   status: OrderStatus;
   daysAgo: number;
   linkConfirmedBooking?: boolean;
@@ -104,6 +107,7 @@ const SEED_ORDERS: SeedOrder[] = [
     master: 'master1',
     author: 'receptionist',
     complaint: 'Посторонний шум в двигателе на холодную',
+    mileage: 84500,
     status: OrderStatus.ACCEPTED,
     daysAgo: 1,
     linkConfirmedBooking: true,
@@ -117,18 +121,21 @@ const SEED_ORDERS: SeedOrder[] = [
     master: 'master1',
     author: 'receptionist',
     complaint: 'Скрип при торможении',
+    mileage: 41200,
     status: OrderStatus.DIAGNOSTICS,
     daysAgo: 2,
     services: [{ key: 'Замена передних тормозных колодок', quantity: 1 }],
     parts: [{ key: 'BRK-FR-01', quantity: 1 }],
     history: [{ status: OrderStatus.DIAGNOSTICS, by: 'master1' }],
-    photos: ['/uploads/orders/seed-brake-pads.jpg'],
+    photos: ['brake-pads.jpg'],
   },
   {
     plate: 'Е789КМ38',
     master: 'master2',
     author: 'receptionist',
     complaint: 'Плановое ТО, замена масла и фильтров',
+    mileage: 60150,
+    diagnosis: 'Подошёл срок планового ТО: масло потемнело, воздушный фильтр забит. Рекомендуем замену масла и обоих фильтров.',
     status: OrderStatus.APPROVAL,
     daysAgo: 3,
     services: [
@@ -152,6 +159,8 @@ const SEED_ORDERS: SeedOrder[] = [
     master: 'master1',
     author: 'admin',
     complaint: 'Двигатель троит, плавают обороты',
+    mileage: 72300,
+    diagnosis: 'Пропуски зажигания во втором цилиндре, свечи с нагаром. Нужна замена комплекта свечей.',
     status: OrderStatus.IN_WORK,
     daysAgo: 5,
     services: [
@@ -171,6 +180,8 @@ const SEED_ORDERS: SeedOrder[] = [
     master: 'master2',
     author: 'receptionist',
     complaint: 'Стук в передней подвеске',
+    mileage: 118900,
+    diagnosis: 'Оба передних амортизатора потекли, на неровностях слышен стук. Замена пары и развал-схождение.',
     status: OrderStatus.READY,
     daysAgo: 7,
     services: [
@@ -184,13 +195,15 @@ const SEED_ORDERS: SeedOrder[] = [
       { status: OrderStatus.IN_WORK, by: 'client3' },
       { status: OrderStatus.READY, by: 'master2' },
     ],
-    photos: ['/uploads/orders/seed-shock-absorber.jpg'],
+    photos: [],
   },
   {
     plate: 'А123ВС38',
     master: 'master1',
     author: 'receptionist',
     complaint: 'Замена ремня ГРМ по регламенту',
+    mileage: 120400,
+    diagnosis: 'Пробег ремня ГРМ 120 тыс. км, на ремне трещины. Замена ремня и натяжного ролика.',
     status: OrderStatus.ISSUED,
     daysAgo: 30,
     services: [{ key: 'Замена ремня ГРМ', quantity: 1, price: '6000.00' }],
@@ -212,6 +225,9 @@ const SEED_ORDERS: SeedOrder[] = [
     master: 'master2',
     author: 'receptionist',
     complaint: 'Замена аккумулятора',
+    mileage: 60900,
+    diagnosis: 'Аккумулятор не держит заряд, остаточная ёмкость около 40 %. Рекомендуем замену.',
+    cancelReason: 'Клиент отказался: решил заменить аккумулятор самостоятельно',
     status: OrderStatus.CANCELLED,
     daysAgo: 10,
     services: [{ key: 'Компьютерная диагностика', quantity: 1 }],
@@ -331,6 +347,9 @@ async function createOrder(
       master_id: usersByName.get(seed.master)!.id,
       created_by: authorId,
       complaint: seed.complaint,
+      mileage: seed.mileage,
+      diagnosis: seed.diagnosis ?? null,
+      cancel_reason: seed.cancelReason ?? null,
       status: seed.status,
       created_at: createdAt,
     },
@@ -386,11 +405,12 @@ async function createOrder(
     );
   }
 
-  for (const url of seed.photos) {
+  for (const file of seed.photos) {
+    await copyFile(join(SEED_IMAGES_DIR, 'orders', file), join(UPLOADS_DIR, 'orders', `seed-${file}`));
     await OrderPhoto.create(
       {
         order_id: order.id,
-        url,
+        url: `/uploads/orders/seed-${file}`,
         uploaded_by: usersByName.get(seed.master)!.id,
         uploaded_at: new Date(createdAt.getTime() + 3 * HOUR_MS),
       },
@@ -418,12 +438,9 @@ async function seed() {
   const sequelize = app.get(Sequelize);
 
   try {
+    await sequelize.sync({ force: true });
+    await mkdir(join(UPLOADS_DIR, 'orders'), { recursive: true });
     await sequelize.transaction(async (transaction) => {
-      await sequelize.query(
-        `TRUNCATE TABLE order_photo, order_status_history, order_part, order_service,
-           work_order, booking, part, service, car, users RESTART IDENTITY CASCADE`,
-        { transaction },
-      );
 
       const usersByName = await createUsers(transaction);
       const carsByPlate = await createCars(usersByName, transaction);
