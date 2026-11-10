@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
 import { createCar, deleteCar, getCars, updateCar } from '../api/cars'
+import { CAR_BRANDS, modelsOf } from '../constants/carModels'
 import { useAction } from '../hooks/useAction'
 import { useLoad } from '../hooks/useLoad'
 import { useAppSelector } from '../store'
@@ -23,6 +24,7 @@ export function CarsManager({ userId, canAdd }: Props) {
   const { data: cars, loading, error, reload } = useLoad(() => getCars(userId), [userId])
   const { busy, run } = useAction()
   const [form, setForm] = useState(EMPTY)
+  const listId = useId()
   const [editId, setEditId] = useState<number | null>(null)
   const [formError, setFormError] = useState('')
 
@@ -87,10 +89,30 @@ export function CarsManager({ userId, canAdd }: Props) {
       {(canAdd || editId) && (
         <form className="card formGrid" onSubmit={submit} noValidate>
           <FormField label="Марка">
-            <input value={form.brand} onChange={(e) => setForm({ ...form, brand: e.target.value })} />
+            <input
+              list={`${listId}-brands`}
+              autoComplete="off"
+              value={form.brand}
+              onChange={(e) => setForm({ ...form, brand: e.target.value })}
+            />
+            <datalist id={`${listId}-brands`}>
+              {CAR_BRANDS.map((brand) => (
+                <option key={brand} value={brand} />
+              ))}
+            </datalist>
           </FormField>
           <FormField label="Модель">
-            <input value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })} />
+            <input
+              list={`${listId}-models`}
+              autoComplete="off"
+              value={form.model}
+              onChange={(e) => setForm({ ...form, model: e.target.value })}
+            />
+            <datalist id={`${listId}-models`}>
+              {modelsOf(form.brand).map((model) => (
+                <option key={model} value={model} />
+              ))}
+            </datalist>
           </FormField>
           <FormField label="Год выпуска">
             <input
