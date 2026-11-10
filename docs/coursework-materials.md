@@ -164,7 +164,7 @@
 | 9 | добавление запчасти со списанием остатка | `server/src/orders/order-items.service.ts`, 77–110 | 2.4 | 34 строки — основной текст |
 | 10 | `calcTotal` | `server/src/orders/order-total.util.ts`, 1–12 | 2.4, расчёт стоимости | 12 строк — основной текст |
 | 11 | загрузка файла (multer) с удалением старого | `server/src/common/utils/files.ts`, 1–41, и `server/src/parts/parts.service.ts`, 63–74 | 2.3, загрузка файлов | 41 + 12 строк — основной текст, можно показать только `imageUpload` и `setImage` |
-| 12 | карточка заказа | `client/src/pages/OrderPage.tsx`, 24–243 | 2.5, клиентская часть | 220 строк — **в приложение** |
+| 12 | карточка заказа | `client/src/pages/OrderPage.tsx`, 24–242 | 2.5, клиентская часть | 219 строк — **в приложение** |
 | 13 | защита маршрута `RoleRoute` | `client/src/routes/RoleRoute.tsx`, 1–15 | 2.5 | 15 строк — основной текст |
 | 14 | слайс Redux Toolkit (вход) | `client/src/store/authSlice.ts`, 19–30 и 45–71 | 2.5 | фрагменты по 12–27 строк — основной текст, весь файл (80 строк) — в приложение |
 | 15 | axios-инстанс с перехватчиками | `client/src/api/client.ts`, 1–29 | 2.5 | 29 строк — основной текст |
