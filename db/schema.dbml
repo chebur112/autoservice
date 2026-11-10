@@ -84,6 +84,9 @@ Table work_order {
   master_id integer [not null]
   created_by integer [not null]
   complaint text [not null]
+  mileage integer [note: 'пробег, км, не меньше 0']
+  diagnosis text [note: 'заключение мастера']
+  cancel_reason varchar(255)
   status order_status [not null, default: 'accepted']
   total decimal(10,2) [not null, default: 0]
   created_at timestamptz [not null]
