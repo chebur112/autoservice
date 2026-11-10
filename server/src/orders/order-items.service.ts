@@ -7,13 +7,11 @@ import {
 import { InjectModel } from '@nestjs/sequelize';
 import { Transaction } from 'sequelize';
 import { Sequelize } from 'sequelize-typescript';
-import { OrderStatus } from '../common/enums/order-status.enum';
 import { AuthUser } from '../common/types/auth-user';
 import { removeUpload, toUploadUrl } from '../common/utils/files';
-import { isStaff } from '../common/utils/is-staff';
 import { OrderPart, OrderPhoto, OrderServiceItem, Part, ServiceItem, WorkOrder } from '../models';
 import { AddPartDto, AddServiceDto } from './dto/add-item.dto';
-import { canEditItems } from './order-status.rules';
+import { canDeletePhoto, canEditItems, canUploadPhoto } from './order-status.rules';
 import { calcTotal } from './order-total.util';
 import { OrdersService } from './orders.service';
 
@@ -135,12 +133,11 @@ export class OrderItemsService {
     try {
       const order = await this.findOrder(orderId);
       const access = await this.ordersService.getAccess(order, user);
-      if (!access.isAssignedMaster) {
-        throw new ForbiddenException('Загружать фото может только мастер этого заказа');
-      }
-      if (order.status !== OrderStatus.DIAGNOSTICS) {
-        throw new ConflictException('Фото можно загрузить только в статусе «Диагностика»');
-      }
+      this.ordersService.assertCanView(access, user);
+      this.ordersService.assertRule(
+        canUploadPhoto(user.role, order.status, access),
+        'Фото можно загрузить только в статусе «Диагностика»',
+      );
       return await this.photoModel.create({ order_id: orderId, url, uploaded_by: user.id });
     } catch (error) {
       await removeUpload(url);
@@ -151,7 +148,7 @@ export class OrderItemsService {
   async removePhoto(orderId: number, photoId: number, user: AuthUser) {
     const order = await this.findOrder(orderId);
     const access = await this.ordersService.getAccess(order, user);
-    if (!isStaff(user) && !access.isAssignedMaster) {
+    if (!canDeletePhoto(user.role, access)) {
       throw new ForbiddenException('Удалять фото может мастер заказа, приёмщик или администратор');
     }
     const photo = await this.photoModel.findOne({ where: { id: photoId, order_id: orderId } });

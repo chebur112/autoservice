@@ -37,6 +37,15 @@ export class WorkOrder extends Model {
   @Column({ type: DataType.TEXT, allowNull: false })
   declare complaint: string;
 
+  @Column({ type: DataType.INTEGER, allowNull: true, validate: { min: 0 } })
+  declare mileage: number | null;
+
+  @Column({ type: DataType.TEXT, allowNull: true })
+  declare diagnosis: string | null;
+
+  @Column({ type: DataType.STRING(255), allowNull: true })
+  declare cancel_reason: string | null;
+
   @Column({
     type: DataType.ENUM(...Object.values(OrderStatus)),
     allowNull: false,

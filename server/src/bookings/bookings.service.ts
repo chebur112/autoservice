@@ -7,10 +7,11 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
 import { Op } from 'sequelize';
+import { toOffset, toPage } from '../common/dto/pagination.dto';
 import { BookingStatus } from '../common/enums/booking-status.enum';
 import { AuthUser } from '../common/types/auth-user';
 import { isStaff } from '../common/utils/is-staff';
-import { Booking, Car, User } from '../models';
+import { Booking, Car, User, WorkOrder } from '../models';
 import { BookingsQueryDto } from './dto/bookings-query.dto';
 import { CreateBookingDto } from './dto/create-booking.dto';
 
@@ -21,8 +22,9 @@ export class BookingsService {
     @InjectModel(Car) private readonly carModel: typeof Car,
   ) {}
 
-  findAll({ status, dateFrom, dateTo }: BookingsQueryDto, user: AuthUser) {
-    return this.bookingModel.findAll({
+  async findAll(query: BookingsQueryDto, user: AuthUser) {
+    const { status, dateFrom, dateTo } = query;
+    const { rows, count } = await this.bookingModel.findAndCountAll({
       where: {
         ...(!isStaff(user) && { user_id: user.id }),
         ...(status && { status }),
@@ -33,9 +35,12 @@ export class BookingsService {
           },
         }),
       },
-      include: [Car, { model: User, as: 'client' }],
+      include: [Car, { model: User, as: 'client' }, WorkOrder],
       order: [['desired_at', 'DESC']],
+      distinct: true,
+      ...toOffset(query),
     });
+    return toPage(rows, count, query);
   }
 
   async create({ carId, desiredAt, comment }: CreateBookingDto, user: AuthUser) {
@@ -63,7 +68,11 @@ export class BookingsService {
   }
 
   async confirm(id: number) {
-    return this.changeStatus(await this.findById(id), BookingStatus.CONFIRMED);
+    const booking = await this.findById(id);
+    if (booking.status === BookingStatus.PENDING && booking.desired_at <= new Date()) {
+      throw new ConflictException('Время визита уже прошло: отклоните заявку с причиной');
+    }
+    return this.changeStatus(booking, BookingStatus.CONFIRMED);
   }
 
   async reject(id: number, reason: string) {

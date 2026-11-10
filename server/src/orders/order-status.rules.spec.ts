@@ -1,6 +1,6 @@
 import { OrderStatus } from '../common/enums/order-status.enum';
 import { Role } from '../common/enums/role.enum';
-import { canEditItems, canTransition, OrderAccess } from './order-status.rules';
+import { allowedActions, canEditItems, canTransition, OrderAccess } from './order-status.rules';
 
 const stranger: OrderAccess = { isOwner: false, isAssignedMaster: false, itemsCount: 1 };
 const owner: OrderAccess = { ...stranger, isOwner: true };
@@ -91,4 +91,41 @@ describe('canEditItems', () => {
       expect(canEditItems(Role.RECEPTIONIST, status, stranger)).toBe('invalid');
     },
   );
+});
+
+describe('allowedActions', () => {
+  it('клиент-владелец на согласовании может подтвердить стоимость или отказаться', () => {
+    expect(allowedActions(Role.CLIENT, OrderStatus.APPROVAL, owner)).toEqual({
+      transitions: [OrderStatus.IN_WORK, OrderStatus.CANCELLED],
+      canEditItems: false,
+      canUploadPhoto: false,
+      canDeletePhoto: false,
+    });
+  });
+
+  it('назначенный мастер на диагностике правит позиции, грузит фото и отправляет на согласование', () => {
+    expect(allowedActions(Role.MASTER, OrderStatus.DIAGNOSTICS, assigned)).toEqual({
+      transitions: [OrderStatus.APPROVAL],
+      canEditItems: true,
+      canUploadPhoto: true,
+      canDeletePhoto: true,
+    });
+  });
+
+  it('без позиций согласование недоступно', () => {
+    expect(
+      allowedActions(Role.MASTER, OrderStatus.DIAGNOSTICS, { ...assigned, itemsCount: 0 }).transitions,
+    ).toEqual([]);
+  });
+
+  it('приёмщик на диагностике может только отменить, фото не загружает', () => {
+    const actions = allowedActions(Role.RECEPTIONIST, OrderStatus.DIAGNOSTICS, stranger);
+    expect(actions.transitions).toEqual([OrderStatus.CANCELLED]);
+    expect(actions.canUploadPhoto).toBe(false);
+    expect(actions.canDeletePhoto).toBe(true);
+  });
+
+  it('по выданному заказу действий нет', () => {
+    expect(allowedActions(Role.ADMIN, OrderStatus.ISSUED, stranger).transitions).toEqual([]);
+  });
 });

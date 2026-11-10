@@ -26,6 +26,7 @@ import { imageUpload } from '../common/utils/files';
 import { AddPartDto, AddServiceDto } from './dto/add-item.dto';
 import { ChangeStatusDto } from './dto/change-status.dto';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { DiagnosisDto } from './dto/diagnosis.dto';
 import { OrdersQueryDto } from './dto/orders-query.dto';
 import { OrderItemsService } from './order-items.service';
 import { OrdersService } from './orders.service';
@@ -67,6 +68,17 @@ export class OrdersController {
     @CurrentUser() user: AuthUser,
   ) {
     return this.ordersService.changeStatus(id, dto, user);
+  }
+
+  @ApiOperation({ summary: 'Заключение мастера по диагностике (только в статусе diagnostics)' })
+  @Roles(Role.MASTER, Role.RECEPTIONIST, Role.ADMIN)
+  @Patch(':id/diagnosis')
+  setDiagnosis(
+    @Param('id', ParseIdPipe) id: number,
+    @Body() dto: DiagnosisDto,
+    @CurrentUser() user: AuthUser,
+  ) {
+    return this.ordersService.setDiagnosis(id, dto.diagnosis, user);
   }
 
   @ApiOperation({ summary: 'Добавление услуги в заказ (только в статусе diagnostics)' })

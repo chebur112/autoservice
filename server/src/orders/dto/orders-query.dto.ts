@@ -1,5 +1,5 @@
-import { Type } from 'class-transformer';
-import { IsEnum, IsInt, IsISO8601, IsOptional } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { IsBoolean, IsEnum, IsInt, IsISO8601, IsOptional } from 'class-validator';
 import { PaginationDto } from '../../common/dto/pagination.dto';
 import { OrderStatus } from '../../common/enums/order-status.enum';
 
@@ -7,6 +7,11 @@ export class OrdersQueryDto extends PaginationDto {
   @IsOptional()
   @IsEnum(OrderStatus, { message: 'Неизвестный статус заказа' })
   status?: OrderStatus;
+
+  @IsOptional()
+  @Transform(({ value }) => value === 'true')
+  @IsBoolean({ message: 'active должно быть true или false' })
+  active?: boolean;
 
   @IsOptional()
   @Type(() => Number)

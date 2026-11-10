@@ -30,7 +30,7 @@ import {
 import { ChangeStatusDto } from './dto/change-status.dto';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrdersQueryDto } from './dto/orders-query.dto';
-import { canTransition, OrderAccess, RuleResult } from './order-status.rules';
+import { allowedActions, canEditItems, canTransition, OrderAccess, RuleResult } from './order-status.rules';
 
 @Injectable()
 export class OrdersService {
@@ -47,9 +47,10 @@ export class OrdersService {
   ) {}
 
   async findAll(query: OrdersQueryDto, user: AuthUser) {
-    const { status, masterId, dateFrom, dateTo } = query;
+    const { status, active, masterId, dateFrom, dateTo } = query;
     const { rows, count } = await this.orderModel.findAndCountAll({
       where: {
+        ...(active && { status: { [Op.notIn]: [OrderStatus.ISSUED, OrderStatus.CANCELLED] } }),
         ...(status && { status }),
         ...(masterId && { master_id: masterId }),
         ...((dateFrom || dateTo) && {
@@ -92,8 +93,9 @@ export class OrdersService {
     if (!order) {
       throw new NotFoundException('Заказ не найден');
     }
-    this.assertCanView(await this.getAccess(order, user), user);
-    return order;
+    const access = await this.getAccess(order, user);
+    this.assertCanView(access, user);
+    return { ...order.toJSON(), actions: allowedActions(user.role, order.status, access) };
   }
 
   async create(dto: CreateOrderDto, user: AuthUser) {
@@ -111,6 +113,7 @@ export class OrdersService {
           master_id: dto.masterId,
           created_by: user.id,
           complaint: dto.complaint,
+          mileage: dto.mileage ?? null,
         },
         { transaction },
       );
@@ -120,7 +123,7 @@ export class OrdersService {
     return this.findOne(orderId, user);
   }
 
-  async changeStatus(id: number, { status }: ChangeStatusDto, user: AuthUser) {
+  async changeStatus(id: number, { status, reason }: ChangeStatusDto, user: AuthUser) {
     await this.sequelize.transaction(async (transaction) => {
       const order = await this.findLocked(id, transaction);
       const access = await this.getAccess(order, user, transaction);
@@ -131,14 +134,36 @@ export class OrdersService {
       );
 
       if (status === OrderStatus.CANCELLED) {
+        if (!reason?.trim()) {
+          throw new BadRequestException('Укажите причину отмены заказа');
+        }
         await this.returnPartsToStock(order.id, transaction);
       }
       await order.update(
-        { status, ...(status === OrderStatus.ISSUED && { closed_at: new Date() }) },
+        {
+          status,
+          ...(status === OrderStatus.ISSUED && { closed_at: new Date() }),
+          ...(status === OrderStatus.CANCELLED && { cancel_reason: reason?.trim() }),
+        },
         { transaction },
       );
       await this.addHistory(order.id, status, user, transaction);
     });
+    return this.findOne(id, user);
+  }
+
+  async setDiagnosis(id: number, diagnosis: string, user: AuthUser) {
+    const order = await this.orderModel.findByPk(id);
+    if (!order) {
+      throw new NotFoundException('Заказ не найден');
+    }
+    const access = await this.getAccess(order, user);
+    this.assertCanView(access, user);
+    this.assertRule(
+      canEditItems(user.role, order.status, access),
+      'Заключение можно изменить только в статусе «Диагностика»',
+    );
+    await order.update({ diagnosis: diagnosis.trim() || null });
     return this.findOne(id, user);
   }
 

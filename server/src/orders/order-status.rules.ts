@@ -69,3 +69,32 @@ export function canEditItems(role: Role, status: OrderStatus, access: OrderAcces
   }
   return status === OrderStatus.DIAGNOSTICS ? 'allowed' : 'invalid';
 }
+
+export function canUploadPhoto(role: Role, status: OrderStatus, access: OrderAccess): RuleResult {
+  if (!isAssignedMaster(role, access)) {
+    return 'forbidden';
+  }
+  return status === OrderStatus.DIAGNOSTICS ? 'allowed' : 'invalid';
+}
+
+export function canDeletePhoto(role: Role, access: OrderAccess) {
+  return isStaffRole(role) || isAssignedMaster(role, access);
+}
+
+export interface OrderActions {
+  transitions: OrderStatus[];
+  canEditItems: boolean;
+  canUploadPhoto: boolean;
+  canDeletePhoto: boolean;
+}
+
+export function allowedActions(role: Role, status: OrderStatus, access: OrderAccess): OrderActions {
+  return {
+    transitions: Object.values(OrderStatus).filter(
+      (to) => canTransition(role, status, to, access) === 'allowed',
+    ),
+    canEditItems: canEditItems(role, status, access) === 'allowed',
+    canUploadPhoto: canUploadPhoto(role, status, access) === 'allowed',
+    canDeletePhoto: canDeletePhoto(role, access),
+  };
+}
