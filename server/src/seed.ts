@@ -1,8 +1,12 @@
 import { NestFactory } from '@nestjs/core';
 import * as bcrypt from 'bcrypt';
+import { existsSync } from 'fs';
+import { copyFile, mkdir } from 'fs/promises';
+import { join } from 'path';
 import { Sequelize } from 'sequelize-typescript';
 import { Transaction } from 'sequelize';
 import { AppModule } from './app.module';
+import { UPLOADS_DIR } from './common/utils/files';
 import { BookingStatus } from './common/enums/booking-status.enum';
 import { OrderStatus } from './common/enums/order-status.enum';
 import { Role } from './common/enums/role.enum';
@@ -223,6 +227,21 @@ const SEED_ORDERS: SeedOrder[] = [
 
 const HOUR_MS = 60 * 60 * 1000;
 
+const SEED_IMAGES_DIR = join(__dirname, '..', 'seed-images');
+
+async function attachPartImages(parts: Part[], transaction: Transaction) {
+  await mkdir(join(UPLOADS_DIR, 'parts'), { recursive: true });
+  for (const part of parts) {
+    const source = join(SEED_IMAGES_DIR, `${part.article}.jpg`);
+    if (!existsSync(source)) {
+      continue;
+    }
+    const fileName = `seed-${part.article}.jpg`;
+    await copyFile(source, join(UPLOADS_DIR, 'parts', fileName));
+    await part.update({ url_image: `/uploads/parts/${fileName}` }, { transaction });
+  }
+}
+
 function daysFromNow(days: number): Date {
   return new Date(Date.now() + days * 24 * HOUR_MS);
 }
@@ -413,6 +432,7 @@ async function seed() {
       const servicesByName = new Map(services.map((item) => [item.name, item]));
 
       const parts = await Part.bulkCreate(SEED_PARTS, { transaction });
+      await attachPartImages(parts, transaction);
       const partsByArticle = new Map(parts.map((item) => [item.article, item]));
 
       const confirmedBooking = await createBookings(usersByName, carsByPlate, transaction);

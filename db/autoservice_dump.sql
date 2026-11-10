@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict aZfOjH0qQb3VqsXqHki1uhIiQtNfc7w7W1nW9nqM7ERS0Xvy6ZBTYg63ZJsiyP3
+\restrict NgiwrdXsDqSgK0MvMzAACoVUHqYs5TpZhyskXdPmK9AVCvdzHYgVPicyRrkp8gz
 
 -- Dumped from database version 16.15 (Debian 16.15-1.pgdg13+2)
 -- Dumped by pg_dump version 16.15 (Debian 16.15-1.pgdg13+2)
@@ -496,9 +496,9 @@ ALTER TABLE ONLY public.work_order ALTER COLUMN id SET DEFAULT nextval('public.w
 --
 
 COPY public.booking (id, user_id, car_id, desired_at, comment, status, reject_reason, created_at) FROM stdin;
-1	6	4	2026-11-12 15:12:18.723+00	Хочу заменить летнюю резину на зимнюю	pending	\N	2026-11-09 15:12:18.723+00
-2	7	5	2026-11-05 15:12:18.73+00	Нужно посмотреть кондиционер	rejected	Услуга временно не оказывается	2026-11-03 15:12:18.73+00
-3	5	1	2026-11-08 15:12:18.732+00	Шумит двигатель после запуска	confirmed	\N	2026-11-07 15:12:18.732+00
+1	6	4	2026-11-13 10:58:33.266+00	Хочу заменить летнюю резину на зимнюю	pending	\N	2026-11-10 10:58:33.266+00
+2	7	5	2026-11-06 10:58:33.273+00	Нужно посмотреть кондиционер	rejected	Услуга временно не оказывается	2026-11-04 10:58:33.273+00
+3	5	1	2026-11-09 10:58:33.274+00	Шумит двигатель после запуска	confirmed	\N	2026-11-08 10:58:33.274+00
 \.
 
 
@@ -537,8 +537,8 @@ COPY public.order_part (id, order_id, part_id, quantity, price) FROM stdin;
 --
 
 COPY public.order_photo (id, order_id, url, uploaded_by, uploaded_at) FROM stdin;
-1	2	/uploads/orders/seed-brake-pads.jpg	3	2026-11-07 18:12:18.74+00
-2	5	/uploads/orders/seed-shock-absorber.jpg	4	2026-11-02 18:12:18.788+00
+1	2	/uploads/orders/seed-brake-pads.jpg	3	2026-11-08 13:58:33.281+00
+2	5	/uploads/orders/seed-shock-absorber.jpg	4	2026-11-03 13:58:33.336+00
 \.
 
 
@@ -565,31 +565,31 @@ COPY public.order_service (id, order_id, service_id, quantity, price) FROM stdin
 --
 
 COPY public.order_status_history (id, order_id, status, changed_by, changed_at) FROM stdin;
-1	1	accepted	2	2026-11-08 15:12:18.734+00
-2	2	accepted	2	2026-11-07 15:12:18.74+00
-3	2	diagnostics	3	2026-11-07 18:12:18.74+00
-4	3	accepted	2	2026-11-06 15:12:18.756+00
-5	3	diagnostics	4	2026-11-06 18:12:18.756+00
-6	3	approval	4	2026-11-06 21:12:18.756+00
-7	4	accepted	1	2026-11-04 15:12:18.774+00
-8	4	diagnostics	3	2026-11-04 18:12:18.774+00
-9	4	approval	3	2026-11-04 21:12:18.774+00
-10	4	in_work	6	2026-11-05 00:12:18.774+00
-11	5	accepted	2	2026-11-02 15:12:18.788+00
-12	5	diagnostics	4	2026-11-02 18:12:18.788+00
-13	5	approval	4	2026-11-02 21:12:18.788+00
-14	5	in_work	7	2026-11-03 00:12:18.788+00
-15	5	ready	4	2026-11-03 03:12:18.788+00
-16	6	accepted	2	2026-10-10 15:12:18.803+00
-17	6	diagnostics	3	2026-10-10 18:12:18.803+00
-18	6	approval	3	2026-10-10 21:12:18.803+00
-19	6	in_work	5	2026-10-11 00:12:18.803+00
-20	6	ready	3	2026-10-11 03:12:18.803+00
-21	6	issued	2	2026-10-11 06:12:18.803+00
-22	7	accepted	2	2026-10-30 15:12:18.821+00
-23	7	diagnostics	4	2026-10-30 18:12:18.821+00
-24	7	approval	4	2026-10-30 21:12:18.821+00
-25	7	cancelled	6	2026-10-31 00:12:18.821+00
+1	1	accepted	2	2026-11-09 10:58:33.276+00
+2	2	accepted	2	2026-11-08 10:58:33.281+00
+3	2	diagnostics	3	2026-11-08 13:58:33.281+00
+4	3	accepted	2	2026-11-07 10:58:33.3+00
+5	3	diagnostics	4	2026-11-07 13:58:33.3+00
+6	3	approval	4	2026-11-07 16:58:33.3+00
+7	4	accepted	1	2026-11-05 10:58:33.321+00
+8	4	diagnostics	3	2026-11-05 13:58:33.321+00
+9	4	approval	3	2026-11-05 16:58:33.321+00
+10	4	in_work	6	2026-11-05 19:58:33.321+00
+11	5	accepted	2	2026-11-03 10:58:33.336+00
+12	5	diagnostics	4	2026-11-03 13:58:33.336+00
+13	5	approval	4	2026-11-03 16:58:33.336+00
+14	5	in_work	7	2026-11-03 19:58:33.336+00
+15	5	ready	4	2026-11-03 22:58:33.336+00
+16	6	accepted	2	2026-10-11 10:58:33.355+00
+17	6	diagnostics	3	2026-10-11 13:58:33.355+00
+18	6	approval	3	2026-10-11 16:58:33.355+00
+19	6	in_work	5	2026-10-11 19:58:33.355+00
+20	6	ready	3	2026-10-11 22:58:33.355+00
+21	6	issued	2	2026-10-12 01:58:33.355+00
+22	7	accepted	2	2026-10-31 10:58:33.373+00
+23	7	diagnostics	4	2026-10-31 13:58:33.373+00
+24	7	approval	4	2026-10-31 16:58:33.373+00
+25	7	cancelled	6	2026-10-31 19:58:33.373+00
 \.
 
 
@@ -598,24 +598,24 @@ COPY public.order_status_history (id, order_id, status, changed_by, changed_at) 
 --
 
 COPY public.part (id, name, article, price, count, url_image, is_active) FROM stdin;
-4	Салонный фильтр	FLT-CAB-01	720.00	12	\N	t
-6	Колодки тормозные задние	BRK-RR-01	2340.00	8	\N	t
-7	Диск тормозной передний	BRK-DSC-01	4100.00	6	\N	t
-12	Аккумулятор 60 А·ч	BAT-60	7900.00	3	\N	t
-13	Лампа H7	LMP-H7	390.00	25	\N	t
-14	Щётка стеклоочистителя	WPR-01	850.00	18	\N	t
-15	Антифриз G12, 5 л	CLT-G12-5	1450.00	0	\N	t
-16	Рычаг подвески передний	ARM-FR-01	6200.00	0	\N	t
-17	Масло трансмиссионное 75W-90	OIL-75W90	1250.00	7	\N	f
-18	Лампа H4 (снята с продажи)	LMP-H4	310.00	0	\N	f
-5	Колодки тормозные передние	BRK-FR-01	2890.90	9	\N	t
-1	Масло моторное 5W-30, 4 л	OIL-5W30-4	3200.00	19	\N	t
-2	Масляный фильтр	FLT-OIL-01	650.50	29	\N	t
-3	Воздушный фильтр	FLT-AIR-01	890.00	14	\N	t
-8	Свеча зажигания	SPK-01	480.25	36	\N	t
-9	Амортизатор передний	SHK-FR-01	5600.00	2	\N	t
-10	Ремень ГРМ	TMG-BLT-01	3450.00	4	\N	t
-11	Ролик натяжной ГРМ	TMG-RLR-01	1950.00	4	\N	t
+4	Салонный фильтр	FLT-CAB-01	720.00	12	/uploads/parts/seed-FLT-CAB-01.jpg	t
+6	Колодки тормозные задние	BRK-RR-01	2340.00	8	/uploads/parts/seed-BRK-RR-01.jpg	t
+7	Диск тормозной передний	BRK-DSC-01	4100.00	6	/uploads/parts/seed-BRK-DSC-01.jpg	t
+12	Аккумулятор 60 А·ч	BAT-60	7900.00	3	/uploads/parts/seed-BAT-60.jpg	t
+13	Лампа H7	LMP-H7	390.00	25	/uploads/parts/seed-LMP-H7.jpg	t
+14	Щётка стеклоочистителя	WPR-01	850.00	18	/uploads/parts/seed-WPR-01.jpg	t
+15	Антифриз G12, 5 л	CLT-G12-5	1450.00	0	/uploads/parts/seed-CLT-G12-5.jpg	t
+16	Рычаг подвески передний	ARM-FR-01	6200.00	0	/uploads/parts/seed-ARM-FR-01.jpg	t
+17	Масло трансмиссионное 75W-90	OIL-75W90	1250.00	7	/uploads/parts/seed-OIL-75W90.jpg	f
+18	Лампа H4 (снята с продажи)	LMP-H4	310.00	0	/uploads/parts/seed-LMP-H4.jpg	f
+5	Колодки тормозные передние	BRK-FR-01	2890.90	9	/uploads/parts/seed-BRK-FR-01.jpg	t
+1	Масло моторное 5W-30, 4 л	OIL-5W30-4	3200.00	19	/uploads/parts/seed-OIL-5W30-4.jpg	t
+2	Масляный фильтр	FLT-OIL-01	650.50	29	/uploads/parts/seed-FLT-OIL-01.jpg	t
+3	Воздушный фильтр	FLT-AIR-01	890.00	14	/uploads/parts/seed-FLT-AIR-01.jpg	t
+8	Свеча зажигания	SPK-01	480.25	36	/uploads/parts/seed-SPK-01.jpg	t
+9	Амортизатор передний	SHK-FR-01	5600.00	2	/uploads/parts/seed-SHK-FR-01.jpg	t
+10	Ремень ГРМ	TMG-BLT-01	3450.00	4	/uploads/parts/seed-TMG-BLT-01.jpg	t
+11	Ролик натяжной ГРМ	TMG-RLR-01	1950.00	4	/uploads/parts/seed-TMG-RLR-01.jpg	t
 \.
 
 
@@ -644,13 +644,13 @@ COPY public.service (id, name, price, norm_hours, is_active) FROM stdin;
 --
 
 COPY public.users (id, username, password, role, firstname, lastname, middlename, phone) FROM stdin;
-1	admin	$2b$10$W3C9nJFU6p3fNwgla8Ou8OfaXi3a8GMaM3w1yGW1cd4eOcC9XoO4m	admin	Алексей	Смирнов	Иванович	+79140000001
-2	receptionist	$2b$10$21.CYQZNtdEBDnZBKaNSdeLCl2Jv9o3oyLrJR2fkdPS0jC3ORygz6	receptionist	Ольга	Петрова	Сергеевна	+79140000002
-3	master1	$2b$10$I7rjm8zmx8TTSjrdOrZ/nOd5h2drzSXC0rIulnPhSzI/6UXEd195m	master	Игорь	Кузнецов	Павлович	+79140000003
-4	master2	$2b$10$fZWVyeGP4zPOFNcdFfvJJe7qbANKtKv/l04RSkMz1Md8OAP8hX1Vy	master	Денис	Волков	\N	+79140000004
-5	client1	$2b$10$RQl9uy/khbYS2zN4fWOPy.L483T7eb2KkVrOjSuY.yuX2F/sQeUXO	client	Мария	Соколова	Андреевна	+79140000005
-6	client2	$2b$10$xExXhJNAYvmpyl4VyqG8vuntNt0UpZEISabesOUqAYIL4zvrvSHoK	client	Николай	Попов	Викторович	+79140000006
-7	client3	$2b$10$vdGhFhWepxDlx3DNN2kXfujWa3RapzCVQN4G35mSyc2Dxe9HdSX1C	client	Анна	Лебедева	\N	+79140000007
+1	admin	$2b$10$RxLXPJD4agQOU48iWWd46u6Og8bhIStAGT2HQF1J2Kd1fY53PFWJK	admin	Алексей	Смирнов	Иванович	+79140000001
+2	receptionist	$2b$10$17RoFMlOc238feaJaK3Kf.P6ws33M9ZBa6IWIpjUIE/g9zclAG5f6	receptionist	Ольга	Петрова	Сергеевна	+79140000002
+3	master1	$2b$10$7tnSHln6cGwioBkjn3AKTOAGtsUNAQioEYMDgUW866Ewz5kIgpB0e	master	Игорь	Кузнецов	Павлович	+79140000003
+4	master2	$2b$10$Z387EeC1Y/sfZrjsn/dLfu/0poQ7jRnNtRyBLjlEsItmLwrlaQOKm	master	Денис	Волков	\N	+79140000004
+5	client1	$2b$10$Z2ILGLpWFFGngplUEHLsaeaaROJ4RSlY5TP3mXhN8nRMOXvUCgizW	client	Мария	Соколова	Андреевна	+79140000005
+6	client2	$2b$10$L8L58iEwGZGWXzQtZK2oleGg2ea0fShVyHGNQZoPjGXtQzw069Oua	client	Николай	Попов	Викторович	+79140000006
+7	client3	$2b$10$q3/kHo1nxZzrqr3czSKkleBBjWVyoLN7qrdZbszZ5uYrKjWAQWN4K	client	Анна	Лебедева	\N	+79140000007
 \.
 
 
@@ -659,13 +659,13 @@ COPY public.users (id, username, password, role, firstname, lastname, middlename
 --
 
 COPY public.work_order (id, booking_id, car_id, master_id, created_by, complaint, status, total, created_at, closed_at) FROM stdin;
-1	3	1	3	2	Посторонний шум в двигателе на холодную	accepted	0.00	2026-11-08 15:12:18.734+00	\N
-2	\N	2	3	2	Скрип при торможении	diagnostics	4690.90	2026-11-07 15:12:18.74+00	\N
-3	\N	3	4	2	Плановое ТО, замена масла и фильтров	approval	6190.50	2026-11-06 15:12:18.756+00	\N
-4	\N	4	3	1	Двигатель троит, плавают обороты	in_work	4621.00	2026-11-04 15:12:18.774+00	\N
-5	\N	5	4	2	Стук в передней подвеске	ready	19201.00	2026-11-02 15:12:18.788+00	\N
-6	\N	1	3	2	Замена ремня ГРМ по регламенту	issued	11000.00	2026-10-10 15:12:18.803+00	2026-10-11 06:12:18.803+00
-7	\N	3	4	2	Замена аккумулятора	cancelled	9400.00	2026-10-30 15:12:18.821+00	\N
+1	3	1	3	2	Посторонний шум в двигателе на холодную	accepted	0.00	2026-11-09 10:58:33.276+00	\N
+2	\N	2	3	2	Скрип при торможении	diagnostics	4690.90	2026-11-08 10:58:33.281+00	\N
+3	\N	3	4	2	Плановое ТО, замена масла и фильтров	approval	6190.50	2026-11-07 10:58:33.3+00	\N
+4	\N	4	3	1	Двигатель троит, плавают обороты	in_work	4621.00	2026-11-05 10:58:33.321+00	\N
+5	\N	5	4	2	Стук в передней подвеске	ready	19201.00	2026-11-03 10:58:33.336+00	\N
+6	\N	1	3	2	Замена ремня ГРМ по регламенту	issued	11000.00	2026-10-11 10:58:33.355+00	2026-10-12 01:58:33.355+00
+7	\N	3	4	2	Замена аккумулятора	cancelled	9400.00	2026-10-31 10:58:33.373+00	\N
 \.
 
 
@@ -997,5 +997,5 @@ ALTER TABLE ONLY public.work_order
 -- PostgreSQL database dump complete
 --
 
-\unrestrict aZfOjH0qQb3VqsXqHki1uhIiQtNfc7w7W1nW9nqM7ERS0Xvy6ZBTYg63ZJsiyP3
+\unrestrict NgiwrdXsDqSgK0MvMzAACoVUHqYs5TpZhyskXdPmK9AVCvdzHYgVPicyRrkp8gz
 
