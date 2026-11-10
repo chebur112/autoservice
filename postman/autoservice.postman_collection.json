@@ -30,7 +30,8 @@
                   "const body = pm.response.json();",
                   "pm.test('Выдан токен', () => pm.expect(body.token).to.be.a('string'));",
                   "pm.test('Пароль не возвращается', () => pm.expect(body.user).to.not.have.property('password'));",
-                  "pm.environment.set('tokenAdmin', body.token);"
+                  "pm.environment.set('tokenAdmin', body.token);",
+                  "pm.environment.set('adminId', body.user.id);"
                 ]
               }
             }
@@ -348,6 +349,154 @@
             },
             "url": "{{baseUrl}}/auth/me"
           }
+        },
+        {
+          "name": "Клиент меняет свой телефон",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Телефон изменён', () => pm.expect(pm.response.json().phone).to.eql('+79007770000'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenClient}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+79007770000\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Смена пароля с неверным текущим",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 400', () => pm.response.to.have.status(400));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenClient}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"wrong\",\n  \"newPassword\": \"newpass123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/me/password"
+          }
+        },
+        {
+          "name": "Смена пароля",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenClient}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"secret123\",\n  \"newPassword\": \"newpass123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/me/password"
+          }
+        },
+        {
+          "name": "Вход с новым паролем",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.environment.set('tokenClient', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"pm_client_{{suffix}}\",\n  \"password\": \"newpass123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
         }
       ]
     },
@@ -526,6 +675,185 @@
           }
         },
         {
+          "name": "Вход временного мастера",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.environment.set('tokenTemp', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"pm_master_{{suffix}}\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Администратор не может понизить себя",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 409', () => pm.response.to.have.status(409));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"client\"\n}"
+            },
+            "url": "{{baseUrl}}/users/{{adminId}}"
+          }
+        },
+        {
+          "name": "Администратор не может удалить себя",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 409', () => pm.response.to.have.status(409));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/users/{{adminId}}"
+          }
+        },
+        {
+          "name": "Приёмщик меняет данные клиента",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Отчество изменено', () => pm.expect(pm.response.json().middlename).to.eql('Тестович'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenReceptionist}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"middlename\": \"Тестович\"\n}"
+            },
+            "url": "{{baseUrl}}/users/clients/{{clientId}}"
+          }
+        },
+        {
+          "name": "Приёмщик не меняет данные мастера",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 404', () => pm.response.to.have.status(404));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenReceptionist}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"X\"\n}"
+            },
+            "url": "{{baseUrl}}/users/clients/{{master1Id}}"
+          }
+        },
+        {
           "name": "Удаление пользователя без связанных данных",
           "event": [
             {
@@ -552,6 +880,36 @@
               ]
             },
             "url": "{{baseUrl}}/users/{{tempUserId}}"
+          }
+        },
+        {
+          "name": "Токен удалённого пользователя больше не действует",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 401', () => pm.response.to.have.status(401));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenTemp}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/auth/me"
           }
         },
         {
@@ -1360,6 +1718,38 @@
             },
             "url": "{{baseUrl}}/bookings/{{bookingId}}/confirm"
           }
+        },
+        {
+          "name": "Список заявок с пагинацией",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Формат страницы', () => pm.expect(body).to.include.keys('items', 'total', 'page', 'limit', 'pages'));",
+                  "pm.test('Не больше 5 записей', () => pm.expect(body.items.length).to.be.at.most(5));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenReceptionist}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/bookings?page=1&limit=5"
+          }
         }
       ]
     },
@@ -1380,6 +1770,7 @@
                   "  pm.expect(body.status).to.eql('accepted');",
                   "  pm.expect(body.history).to.have.lengthOf(1);",
                   "});",
+                  "pm.test('Пробег сохранён', () => pm.expect(body.mileage).to.eql(45000));",
                   "pm.environment.set('orderId', body.id);"
                 ]
               }
@@ -1405,9 +1796,139 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"bookingId\": {{bookingId}},\n  \"masterId\": {{master1Id}},\n  \"complaint\": \"Postman: стук в подвеске\"\n}"
+              "raw": "{\n  \"bookingId\": {{bookingId}},\n  \"masterId\": {{master1Id}},\n  \"complaint\": \"Postman: стук в подвеске\",\n  \"mileage\": 45000\n}"
             },
             "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "Заявка теперь связана с заказом",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "const booking = pm.response.json().items.find((b) => b.id === pm.environment.get('bookingId'));",
+                  "pm.test('У заявки есть заказ', () => pm.expect(booking.order.id).to.eql(pm.environment.get('orderId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenReceptionist}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/bookings?status=confirmed&limit=50"
+          }
+        },
+        {
+          "name": "Отрицательный пробег",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 400', () => pm.response.to.have.status(400));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenReceptionist}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carId\": {{carId}},\n  \"masterId\": {{master1Id}},\n  \"complaint\": \"x\",\n  \"mileage\": -1\n}"
+            },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "Действия приёмщика по новому заказу",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Приёмщик может только отменить', () => pm.expect(pm.response.json().actions.transitions).to.eql(['cancelled']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenReceptionist}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Действия мастера по новому заказу",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Мастер может начать диагностику', () => pm.expect(pm.response.json().actions.transitions).to.eql(['diagnostics']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenMaster1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/orders/{{orderId}}"
           }
         },
         {
@@ -1889,6 +2410,83 @@
           }
         },
         {
+          "name": "Клиент не пишет заключение",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenClient}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diagnosis\": \"x\"\n}"
+            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/diagnosis"
+          }
+        },
+        {
+          "name": "Мастер пишет заключение",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Заключение сохранено', () => pm.expect(pm.response.json().diagnosis).to.include('колодки'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenMaster1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diagnosis\": \"Изношены передние колодки, требуется замена.\"\n}"
+            },
+            "url": "{{baseUrl}}/orders/{{orderId}}/diagnosis"
+          }
+        },
+        {
           "name": "Мастер отправляет на согласование",
           "event": [
             {
@@ -1924,6 +2522,36 @@
               "raw": "{\n  \"status\": \"approval\"\n}"
             },
             "url": "{{baseUrl}}/orders/{{orderId}}/status"
+          }
+        },
+        {
+          "name": "Клиент видит действия на согласовании",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Подтвердить или отказаться', () => pm.expect(pm.response.json().actions.transitions).to.eql(['in_work', 'cancelled']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenClient}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/orders/{{orderId}}"
           }
         },
         {
@@ -2191,6 +2819,36 @@
           }
         },
         {
+          "name": "Только активные заказы мастера",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Нет выданных и отменённых', () => pm.response.json().items.forEach((o) => pm.expect(['issued', 'cancelled']).to.not.include(o.status)));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenMaster1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/orders?active=true&limit=50"
+          }
+        },
+        {
           "name": "Мастер с чужим masterId видит только свои",
           "event": [
             {
@@ -2366,15 +3024,15 @@
           }
         },
         {
-          "name": "Приёмщик отменяет заказ",
+          "name": "Отмена без причины",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
-                  "pm.test('Статус cancelled', () => pm.expect(pm.response.json().status).to.eql('cancelled'));"
+                  "pm.test('Код ответа 400', () => pm.response.to.have.status(400));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
                 ]
               }
             }
@@ -2400,6 +3058,47 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"status\": \"cancelled\"\n}"
+            },
+            "url": "{{baseUrl}}/orders/{{order2Id}}/status"
+          }
+        },
+        {
+          "name": "Приёмщик отменяет заказ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Статус cancelled', () => pm.expect(body.status).to.eql('cancelled'));",
+                  "pm.test('Причина сохранена', () => pm.expect(body.cancel_reason).to.eql('Postman: клиент передумал'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenReceptionist}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\",\n  \"reason\": \"Postman: клиент передумал\"\n}"
             },
             "url": "{{baseUrl}}/orders/{{order2Id}}/status"
           }
