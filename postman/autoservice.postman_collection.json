@@ -467,6 +467,36 @@
           }
         },
         {
+          "name": "Старый токен после смены пароля не действует",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Код ответа 401', () => pm.response.to.have.status(401));",
+                  "pm.test('В ответе есть сообщение об ошибке', () => pm.expect(pm.response.json().message).to.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenClient}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
           "name": "Вход с новым паролем",
           "event": [
             {
