@@ -31,6 +31,7 @@ Table users {
   id serial [pk]
   username varchar(50) [not null, unique]
   password varchar(150) [not null, note: 'хеш bcrypt']
+  token_version integer [not null, default: 0, note: 'растёт при смене пароля, старые токены перестают действовать']
   role user_role [not null]
   firstname varchar(30) [not null]
   lastname varchar(30) [not null]

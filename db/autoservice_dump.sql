@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict VbTVVAasGaX0HpYiH3LtfwBP5ecbf4QJi4QndMzJ4ptaoBV9mfNPC8mdFKgmSui
+\restrict gBsAxuoIuMkduzGu9enBNt7caSgYzKlSi16KVXCdwywMrZIMN7Zf2IdoVOzGjOI
 
 -- Dumped from database version 16.15 (Debian 16.15-1.pgdg13+2)
 -- Dumped by pg_dump version 16.15 (Debian 16.15-1.pgdg13+2)
@@ -355,6 +355,7 @@ CREATE TABLE public.users (
     id integer NOT NULL,
     username character varying(50) NOT NULL,
     password character varying(150) NOT NULL,
+    token_version integer DEFAULT 0 NOT NULL,
     role public.enum_users_role NOT NULL,
     firstname character varying(30) NOT NULL,
     lastname character varying(30) NOT NULL,
@@ -499,9 +500,9 @@ ALTER TABLE ONLY public.work_order ALTER COLUMN id SET DEFAULT nextval('public.w
 --
 
 COPY public.booking (id, user_id, car_id, desired_at, comment, status, reject_reason, created_at) FROM stdin;
-1	6	4	2026-11-13 11:30:22.967+00	Хочу заменить летнюю резину на зимнюю	pending	\N	2026-11-10 11:30:22.967+00
-2	7	5	2026-11-06 11:30:22.972+00	Нужно посмотреть кондиционер	rejected	Услуга временно не оказывается	2026-11-04 11:30:22.972+00
-3	5	1	2026-11-09 11:30:22.973+00	Шумит двигатель после запуска	confirmed	\N	2026-11-08 11:30:22.973+00
+1	6	4	2026-12-11 00:15:57.951+00	Хочу заменить летнюю резину на зимнюю	pending	\N	2026-11-11 00:15:57.951+00
+2	7	5	2026-11-07 00:15:57.955+00	Нужно посмотреть кондиционер	rejected	Услуга временно не оказывается	2026-11-05 00:15:57.955+00
+3	5	1	2026-11-10 00:15:57.957+00	Шумит двигатель после запуска	confirmed	\N	2026-11-09 00:15:57.957+00
 \.
 
 
@@ -540,7 +541,8 @@ COPY public.order_part (id, order_id, part_id, quantity, price) FROM stdin;
 --
 
 COPY public.order_photo (id, order_id, url, uploaded_by, uploaded_at) FROM stdin;
-1	2	/uploads/orders/seed-brake-pads.jpg	3	2026-11-08 14:30:22.981+00
+1	2	/uploads/orders/seed-brake-pads.jpg	3	2026-11-09 03:15:57.963+00
+2	5	/uploads/orders/seed-shock-absorber.jpg	4	2026-11-04 03:15:58.005+00
 \.
 
 
@@ -567,31 +569,31 @@ COPY public.order_service (id, order_id, service_id, quantity, price) FROM stdin
 --
 
 COPY public.order_status_history (id, order_id, status, changed_by, changed_at) FROM stdin;
-1	1	accepted	2	2026-11-09 11:30:22.975+00
-2	2	accepted	2	2026-11-08 11:30:22.981+00
-3	2	diagnostics	3	2026-11-08 14:30:22.981+00
-4	3	accepted	2	2026-11-07 11:30:22.998+00
-5	3	diagnostics	4	2026-11-07 14:30:22.998+00
-6	3	approval	4	2026-11-07 17:30:22.998+00
-7	4	accepted	1	2026-11-05 11:30:23.017+00
-8	4	diagnostics	3	2026-11-05 14:30:23.017+00
-9	4	approval	3	2026-11-05 17:30:23.017+00
-10	4	in_work	6	2026-11-05 20:30:23.017+00
-11	5	accepted	2	2026-11-03 11:30:23.033+00
-12	5	diagnostics	4	2026-11-03 14:30:23.033+00
-13	5	approval	4	2026-11-03 17:30:23.033+00
-14	5	in_work	7	2026-11-03 20:30:23.033+00
-15	5	ready	4	2026-11-03 23:30:23.033+00
-16	6	accepted	2	2026-10-11 11:30:23.048+00
-17	6	diagnostics	3	2026-10-11 14:30:23.048+00
-18	6	approval	3	2026-10-11 17:30:23.048+00
-19	6	in_work	5	2026-10-11 20:30:23.048+00
-20	6	ready	3	2026-10-11 23:30:23.048+00
-21	6	issued	2	2026-10-12 02:30:23.048+00
-22	7	accepted	2	2026-10-31 11:30:23.067+00
-23	7	diagnostics	4	2026-10-31 14:30:23.067+00
-24	7	approval	4	2026-10-31 17:30:23.067+00
-25	7	cancelled	6	2026-10-31 20:30:23.067+00
+1	1	accepted	2	2026-11-10 00:15:57.959+00
+2	2	accepted	2	2026-11-09 00:15:57.963+00
+3	2	diagnostics	3	2026-11-09 03:15:57.963+00
+4	3	accepted	2	2026-11-08 00:15:57.977+00
+5	3	diagnostics	4	2026-11-08 03:15:57.977+00
+6	3	approval	4	2026-11-08 06:15:57.977+00
+7	4	accepted	1	2026-11-06 00:15:57.993+00
+8	4	diagnostics	3	2026-11-06 03:15:57.993+00
+9	4	approval	3	2026-11-06 06:15:57.993+00
+10	4	in_work	6	2026-11-06 09:15:57.993+00
+11	5	accepted	2	2026-11-04 00:15:58.005+00
+12	5	diagnostics	4	2026-11-04 03:15:58.005+00
+13	5	approval	4	2026-11-04 06:15:58.005+00
+14	5	in_work	7	2026-11-04 09:15:58.005+00
+15	5	ready	4	2026-11-04 12:15:58.005+00
+16	6	accepted	2	2026-10-12 00:15:58.02+00
+17	6	diagnostics	3	2026-10-12 03:15:58.02+00
+18	6	approval	3	2026-10-12 06:15:58.02+00
+19	6	in_work	5	2026-10-12 09:15:58.02+00
+20	6	ready	3	2026-10-12 12:15:58.02+00
+21	6	issued	2	2026-10-12 15:15:58.02+00
+22	7	accepted	2	2026-11-01 00:15:58.036+00
+23	7	diagnostics	4	2026-11-01 03:15:58.036+00
+24	7	approval	4	2026-11-01 06:15:58.036+00
+25	7	cancelled	6	2026-11-01 09:15:58.036+00
 \.
 
 
@@ -645,14 +647,14 @@ COPY public.service (id, name, price, norm_hours, is_active) FROM stdin;
 -- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.users (id, username, password, role, firstname, lastname, middlename, phone) FROM stdin;
-1	admin	$2b$10$XrvPgbC9RLfJu849aWqjneLpoplPfXQc2UXC3hd19I/la0/DIX3OO	admin	Алексей	Смирнов	Иванович	+79140000001
-2	receptionist	$2b$10$L9rgAI0FuECeY7o7b.Q4Cu4p76nnIW2/PxLgKUFFdjriwnlG86ICe	receptionist	Ольга	Петрова	Сергеевна	+79140000002
-3	master1	$2b$10$QJDQV5Yh5AZRoDJcSe7F5eBp2svw9TOlZFzUdQriGY3eOsQ6JyWm.	master	Игорь	Кузнецов	Павлович	+79140000003
-4	master2	$2b$10$PSDT5Sq5/yOvhVUTwEliROZ7uRYHxzMh2HxirwndTI4tHHAGKxVMq	master	Денис	Волков	\N	+79140000004
-5	client1	$2b$10$eGc6mpMJQnc42qzNTKq3dOxslos6jOPrBR2LxsRVxahu9pw5Tmbg2	client	Мария	Соколова	Андреевна	+79140000005
-6	client2	$2b$10$MmNvhMkvSGZEyl0va8wNGeK1P2fV327SvhGbdYE/iT4wD6DYllvSe	client	Николай	Попов	Викторович	+79140000006
-7	client3	$2b$10$MRN7Dm3TIMp/VRMxqpVS.uxEkLupmsKURbIarCGOO63p7WyGHmzzG	client	Анна	Лебедева	\N	+79140000007
+COPY public.users (id, username, password, token_version, role, firstname, lastname, middlename, phone) FROM stdin;
+1	admin	$2b$10$6YgX.B.0MNCDk7MbtJhW8Oh5cRtYNkXUl7046pMwmd4FM/oexMY5.	0	admin	Алексей	Смирнов	Иванович	+79140000001
+2	receptionist	$2b$10$y9kO96EWSfDwNRTkAnYer.LJldQ7IKZxLXSmCHxnFAszpeK24.GbC	0	receptionist	Ольга	Петрова	Сергеевна	+79140000002
+3	master1	$2b$10$oGd5UWA.YYhG8uWRajFj3OpQuxZV0/KEUXZNBy0iX/VI5MmQ6tc/G	0	master	Игорь	Кузнецов	Павлович	+79140000003
+4	master2	$2b$10$sSfpIIQs.ewxlzlBXT7q.edUOOWNokFiRG8jQwx1bYsyY7sYixTom	0	master	Денис	Волков	\N	+79140000004
+5	client1	$2b$10$oQMerwAjG036rswOSMkfKerwT21rbEX019hnsAjUzvRmT5FsdW7hS	0	client	Мария	Соколова	Андреевна	+79140000005
+6	client2	$2b$10$VLxNVf0Ktxx8NJz3Ey6B2.JdLDhCNxw6GI0Wh5ym.46n8WFa63J5a	0	client	Николай	Попов	Викторович	+79140000006
+7	client3	$2b$10$gKTY..m6P0W8kIdKMYfsdudXcdxhvk.ogYhGM5rNV2cN5wXSaEQ3.	0	client	Анна	Лебедева	\N	+79140000007
 \.
 
 
@@ -661,13 +663,13 @@ COPY public.users (id, username, password, role, firstname, lastname, middlename
 --
 
 COPY public.work_order (id, booking_id, car_id, master_id, created_by, complaint, mileage, diagnosis, cancel_reason, status, total, created_at, closed_at) FROM stdin;
-1	3	1	3	2	Посторонний шум в двигателе на холодную	84500	\N	\N	accepted	0.00	2026-11-09 11:30:22.975+00	\N
-2	\N	2	3	2	Скрип при торможении	41200	\N	\N	diagnostics	4690.90	2026-11-08 11:30:22.981+00	\N
-3	\N	3	4	2	Плановое ТО, замена масла и фильтров	60150	Подошёл срок планового ТО: масло потемнело, воздушный фильтр забит. Рекомендуем замену масла и обоих фильтров.	\N	approval	6190.50	2026-11-07 11:30:22.998+00	\N
-4	\N	4	3	1	Двигатель троит, плавают обороты	72300	Пропуски зажигания во втором цилиндре, свечи с нагаром. Нужна замена комплекта свечей.	\N	in_work	4621.00	2026-11-05 11:30:23.017+00	\N
-5	\N	5	4	2	Стук в передней подвеске	118900	Оба передних амортизатора потекли, на неровностях слышен стук. Замена пары и развал-схождение.	\N	ready	19201.00	2026-11-03 11:30:23.033+00	\N
-6	\N	1	3	2	Замена ремня ГРМ по регламенту	120400	Пробег ремня ГРМ 120 тыс. км, на ремне трещины. Замена ремня и натяжного ролика.	\N	issued	11000.00	2026-10-11 11:30:23.048+00	2026-10-12 02:30:23.048+00
-7	\N	3	4	2	Замена аккумулятора	60900	Аккумулятор не держит заряд, остаточная ёмкость около 40 %. Рекомендуем замену.	Клиент отказался: решил заменить аккумулятор самостоятельно	cancelled	9400.00	2026-10-31 11:30:23.067+00	\N
+1	3	1	3	2	Посторонний шум в двигателе на холодную	84500	\N	\N	accepted	0.00	2026-11-10 00:15:57.959+00	\N
+2	\N	2	3	2	Скрип при торможении	41200	\N	\N	diagnostics	4690.90	2026-11-09 00:15:57.963+00	\N
+3	\N	3	4	2	Плановое ТО, замена масла и фильтров	60150	Подошёл срок планового ТО: масло потемнело, воздушный фильтр забит. Рекомендуем замену масла и обоих фильтров.	\N	approval	6190.50	2026-11-08 00:15:57.977+00	\N
+4	\N	4	3	1	Двигатель троит, плавают обороты	72300	Пропуски зажигания во втором цилиндре, свечи с нагаром. Нужна замена комплекта свечей.	\N	in_work	4621.00	2026-11-06 00:15:57.993+00	\N
+5	\N	5	4	2	Стук в передней подвеске	118900	Оба передних амортизатора потекли, на неровностях слышен стук. Замена пары и развал-схождение.	\N	ready	19201.00	2026-11-04 00:15:58.005+00	\N
+6	\N	1	3	2	Замена ремня ГРМ по регламенту	120400	Пробег ремня ГРМ 120 тыс. км, на ремне трещины. Замена ремня и натяжного ролика.	\N	issued	11000.00	2026-10-12 00:15:58.02+00	2026-10-12 15:15:58.02+00
+7	\N	3	4	2	Замена аккумулятора	60900	Аккумулятор не держит заряд, остаточная ёмкость около 40 %. Рекомендуем замену.	Клиент отказался: решил заменить аккумулятор самостоятельно	cancelled	9400.00	2026-11-01 00:15:58.036+00	\N
 \.
 
 
@@ -696,7 +698,7 @@ SELECT pg_catalog.setval('public.order_part_id_seq', 9, true);
 -- Name: order_photo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.order_photo_id_seq', 1, true);
+SELECT pg_catalog.setval('public.order_photo_id_seq', 2, true);
 
 
 --
@@ -999,5 +1001,5 @@ ALTER TABLE ONLY public.work_order
 -- PostgreSQL database dump complete
 --
 
-\unrestrict VbTVVAasGaX0HpYiH3LtfwBP5ecbf4QJi4QndMzJ4ptaoBV9mfNPC8mdFKgmSui
+\unrestrict gBsAxuoIuMkduzGu9enBNt7caSgYzKlSi16KVXCdwywMrZIMN7Zf2IdoVOzGjOI
 
