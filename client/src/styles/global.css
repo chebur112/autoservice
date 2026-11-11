@@ -252,7 +252,8 @@ tbody tr:last-child td {
   button,
   form,
   input,
-  [role='status'] {
+  [role='status'],
+  .noPrint {
     display: none !important;
   }
 

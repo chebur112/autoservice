@@ -111,6 +111,7 @@ export interface Order {
   car?: Car
   master?: User
   author?: User
+  booking?: Booking | null
   services?: OrderServiceLine[]
   parts?: OrderPartLine[]
   photos?: OrderPhoto[]

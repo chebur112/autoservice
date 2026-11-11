@@ -71,6 +71,7 @@ const ordersSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase('auth/loggedOut', () => initialState)
       .addCase(fetchOrders.pending, (state) => {
         state.loading = true
         state.error = null

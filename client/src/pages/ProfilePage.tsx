@@ -3,7 +3,7 @@ import { changePassword, updateProfile } from '../api/auth'
 import { FormField } from '../components/FormField'
 import { ROLE_LABELS } from '../constants/labels'
 import { useAction } from '../hooks/useAction'
-import { restoreSession } from '../store/authSlice'
+import { logout, restoreSession } from '../store/authSlice'
 import { useAppDispatch, useAppSelector } from '../store'
 import { validateUser, type UserErrors } from '../utils/validateUser'
 
@@ -48,8 +48,8 @@ export function ProfilePage() {
       return
     }
     setPasswordError('')
-    if (await run(() => changePassword(passwords.current, passwords.next), 'Пароль изменён')) {
-      setPasswords({ current: '', next: '', repeat: '' })
+    if (await run(() => changePassword(passwords.current, passwords.next), 'Пароль изменён. Войдите с новым паролем')) {
+      dispatch(logout())
     }
   }
 
@@ -85,6 +85,7 @@ export function ProfilePage() {
 
       <form className="card stack" onSubmit={savePassword} noValidate>
         <h2>Смена пароля</h2>
+        <p className="muted">После смены пароля все прежние входы перестанут действовать, войти нужно будет заново.</p>
         <div className="formGrid">
           <FormField label="Текущий пароль">
             <input

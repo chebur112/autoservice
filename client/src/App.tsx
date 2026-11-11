@@ -46,10 +46,12 @@ export function App() {
         <Route path="/register" element={<RegisterPage />} />
 
         <Route element={<PrivateRoute />}>
-          <Route path="/cars" element={<CarsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrderPage />} />
+        </Route>
+        <Route element={<RoleRoute roles={['client']} />}>
+          <Route path="/cars" element={<CarsPage />} />
         </Route>
         <Route element={<RoleRoute roles={['client', 'receptionist', 'admin']} />}>
           <Route path="/bookings" element={<BookingsPage />} />

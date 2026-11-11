@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { ROLE_LABELS } from '../constants/labels'
 import { logout } from '../store/authSlice'
@@ -35,6 +36,23 @@ export function Header() {
   const dispatch = useAppDispatch()
   const { pathname } = useLocation()
   const user = useAppSelector((state) => state.auth.user)
+  const menuRef = useRef<HTMLDetailsElement>(null)
+
+  useEffect(() => {
+    function close(event: MouseEvent | KeyboardEvent) {
+      const outside = !menuRef.current?.contains(event.target as Node)
+      if (event instanceof KeyboardEvent ? event.key === 'Escape' : outside) {
+        menuRef.current?.removeAttribute('open')
+      }
+    }
+    document.addEventListener('click', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('click', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [])
+
   const items = NAV.filter((item) => !item.roles || (user && item.roles.includes(user.role)))
 
   return (
@@ -51,7 +69,7 @@ export function Header() {
             </NavLink>
           ))}
           {user?.role === 'admin' && (
-            <details key={pathname} className={styles.menu}>
+            <details key={pathname} ref={menuRef} className={styles.menu}>
               <summary className={pathname.startsWith('/admin') ? `${styles.link} ${styles.active}` : styles.link}>
                 Управление
               </summary>

@@ -1,9 +1,10 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { createPart, deletePart, getParts, updatePart, uploadPartImage } from '../api/parts'
+import { deletePart, getParts, updatePart, uploadPartImage } from '../api/parts'
 import { useConfirm } from '../components/confirm/ConfirmContext'
 import { FormField } from '../components/FormField'
 import { LoadState } from '../components/LoadState'
 import { Pagination } from '../components/Pagination'
+import { PartForm } from '../components/PartForm'
 import { useNotice } from '../components/notice/NoticeContext'
 import { useAction } from '../hooks/useAction'
 import { useLoad } from '../hooks/useLoad'
@@ -11,7 +12,6 @@ import type { Part } from '../types'
 import { formatPrice } from '../utils/format'
 import styles from './AdminPartsPage.module.css'
 
-const EMPTY = { name: '', article: '', price: '', count: '0' }
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 export function AdminPartsPage() {
@@ -24,20 +24,7 @@ export function AdminPartsPage() {
   )
   const { busy, run } = useAction()
   const confirm = useConfirm()
-  const [form, setForm] = useState(EMPTY)
-  const [editId, setEditId] = useState<number | null>(null)
-  const [formError, setFormError] = useState('')
-
-  function edit(part: Part) {
-    setEditId(part.id)
-    setForm({ name: part.name, article: part.article, price: part.price, count: String(part.count) })
-  }
-
-  function cancel() {
-    setEditId(null)
-    setForm(EMPTY)
-    setFormError('')
-  }
+  const [editing, setEditing] = useState<Part | null>(null)
 
   async function act(action: () => Promise<unknown>, text: string) {
     if (await run(action, text)) {
@@ -45,25 +32,6 @@ export function AdminPartsPage() {
       return true
     }
     return false
-  }
-
-  async function submit(event: FormEvent) {
-    event.preventDefault()
-    const price = Number(form.price)
-    const count = Number(form.count)
-    if (!form.name.trim() || !form.article.trim() || !form.price || price < 0) {
-      setFormError('Укажите название, артикул и неотрицательную цену')
-      return
-    }
-    if (!Number.isInteger(count) || count < 0) {
-      setFormError('Остаток — целое число не меньше 0')
-      return
-    }
-    setFormError('')
-    const body = { name: form.name.trim(), article: form.article.trim(), price, count }
-    if (await act(() => (editId ? updatePart(editId, body) : createPart(body)), editId ? 'Запчасть обновлена' : 'Запчасть создана')) {
-      cancel()
-    }
   }
 
   function upload(part: Part, event: ChangeEvent<HTMLInputElement>) {
@@ -99,31 +67,15 @@ export function AdminPartsPage() {
   return (
     <div className="stack">
       <h1>Склад запчастей</h1>
-      <form className="card formGrid" onSubmit={submit} noValidate>
-        <FormField label="Название">
-          <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        </FormField>
-        <FormField label="Артикул">
-          <input value={form.article} onChange={(e) => setForm({ ...form, article: e.target.value })} />
-        </FormField>
-        <FormField label="Цена, ₽">
-          <input type="number" min="0" step="0.01" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
-        </FormField>
-        <FormField label="Остаток, шт.">
-          <input type="number" min="0" value={form.count} onChange={(e) => setForm({ ...form, count: e.target.value })} />
-        </FormField>
-        <div className="actions">
-          <button type="submit" disabled={busy}>
-            {editId ? 'Сохранить' : 'Добавить'}
-          </button>
-          {editId && (
-            <button type="button" className="secondary" onClick={cancel}>
-              Отмена
-            </button>
-          )}
-        </div>
-        {formError && <p className="error">{formError}</p>}
-      </form>
+      <PartForm
+        key={editing?.id ?? 'new'}
+        part={editing ?? undefined}
+        onCancel={editing ? () => setEditing(null) : undefined}
+        onSaved={() => {
+          setEditing(null)
+          reload()
+        }}
+      />
 
       <form className="filters" onSubmit={find}>
         <FormField label="Название или артикул">
@@ -179,7 +131,7 @@ export function AdminPartsPage() {
                     </td>
                     <td>
                       <div className="actions">
-                        <button type="button" className="secondary" onClick={() => edit(part)}>
+                        <button type="button" className="secondary" onClick={() => setEditing(part)}>
                           Изменить
                         </button>
                         <label className={styles.upload}>
