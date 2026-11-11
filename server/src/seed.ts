@@ -195,7 +195,7 @@ const SEED_ORDERS: SeedOrder[] = [
       { status: OrderStatus.IN_WORK, by: 'client3' },
       { status: OrderStatus.READY, by: 'master2' },
     ],
-    photos: [],
+    photos: ['shock-absorber.jpg'],
   },
   {
     plate: 'А123ВС38',
@@ -293,7 +293,7 @@ async function createBookings(
     {
       user_id: usersByName.get('client2')!.id,
       car_id: carsByPlate.get('К012МН38')!.id,
-      desired_at: daysFromNow(3),
+      desired_at: daysFromNow(30),
       comment: 'Хочу заменить летнюю резину на зимнюю',
       status: BookingStatus.PENDING,
       created_at: daysFromNow(0),
