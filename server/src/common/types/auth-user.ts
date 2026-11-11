@@ -8,7 +8,7 @@ export interface AuthUser {
 
 export interface JwtPayload {
   sub: number;
-  role: Role;
+  ver: number;
 }
 
 export type AuthRequest = Request & { user?: AuthUser };

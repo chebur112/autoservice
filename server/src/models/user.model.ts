@@ -17,6 +17,10 @@ export class User extends Model {
   @Column({ type: DataType.STRING(150), allowNull: false })
   declare password: string;
 
+  @ApiHideProperty()
+  @Column({ type: DataType.INTEGER, allowNull: false, defaultValue: 0 })
+  declare token_version: number;
+
   @Column({ type: DataType.ENUM(...Object.values(Role)), allowNull: false })
   declare role: Role;
 
@@ -56,6 +60,7 @@ export class User extends Model {
   toJSON() {
     const data = super.toJSON();
     delete data.password;
+    delete data.token_version;
     return data;
   }
 }

@@ -33,6 +33,6 @@ export class AuthGuard implements CanActivate {
       return undefined;
     }
     const user = await User.findByPk(payload.sub);
-    return user ? { id: user.id, role: user.role } : undefined;
+    return user && user.token_version === payload.ver ? { id: user.id, role: user.role } : undefined;
   }
 }

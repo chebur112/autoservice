@@ -50,11 +50,14 @@ export class AuthService {
     if (!user || !(await bcrypt.compare(currentPassword, user.password))) {
       throw new BadRequestException('Текущий пароль указан неверно');
     }
-    await user.update({ password: await bcrypt.hash(newPassword, 10) });
+    await user.update({
+      password: await bcrypt.hash(newPassword, 10),
+      token_version: user.token_version + 1,
+    });
   }
 
   private async buildResponse(user: User) {
-    const payload: JwtPayload = { sub: user.id, role: user.role };
+    const payload: JwtPayload = { sub: user.id, ver: user.token_version };
     return { token: await this.jwtService.signAsync(payload), user };
   }
 }

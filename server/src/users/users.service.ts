@@ -48,7 +48,10 @@ export class UsersService {
     }
     const user = await this.findById(id);
     const password = dto.password && (await bcrypt.hash(dto.password, 10));
-    return user.update({ ...dto, ...(password && { password }) });
+    return user.update({
+      ...dto,
+      ...(password && { password, token_version: user.token_version + 1 }),
+    });
   }
 
   async updateClient(id: number, dto: UpdateClientDto) {
