@@ -1,0 +1,83 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-visit);
+  background: var(--color-surface);
+}
+
+.image,
+.noImage {
+  width: 100%;
+  display: block;
+  aspect-ratio: 5 / 3;
+  background: var(--color-sunken);
+  object-fit: contain;
+}
+
+.details { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); }
+
+.noImage {
+  display: grid;
+  gap: var(--space-1);
+  place-content: center;
+  justify-items: center;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.article {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.price {
+  font-size: 1.28rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  color: var(--color-sign-dark);
+}
+
+.inStock {
+  color: var(--color-success);
+  font-size: 0.875rem;
+}
+
+.inStock::before,
+.outOfStock::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: var(--space-1);
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.outOfStock {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,30 @@
+.sign {
+  position: relative;
+  flex: none;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--color-sign);
+  color: #fff;
+}
+
+.sign::before,
+.sign::after {
+  position: absolute;
+  width: 7px;
+  height: 18px;
+  border: 2px solid currentColor;
+  transform: skew(-25deg);
+  content: '';
+}
+
+.sign::before {
+  margin-left: -9px;
+}
+
+.sign::after {
+  margin-left: 9px;
+  border-left: 0;
+}

@@ -1,0 +1,148 @@
+.page {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(16px, 2.4vw, 30px);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.intro h1 {
+  margin: 0;
+  font: 400 clamp(52px, 7.2vw, 103px) / 0.88 Impact, 'Arial Narrow', var(--font-display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.intro h1 span {
+  display: block;
+  color: var(--color-sign);
+}
+
+.intro p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1.03rem;
+}
+
+.workshop {
+  display: block;
+  flex: 1 1 200px;
+  width: 100%;
+  height: 228px;
+  min-height: 160px;
+  border-radius: var(--radius-visit);
+  object-fit: cover;
+  object-position: 50% 19%;
+}
+
+.prices {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  padding-bottom: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-visit);
+  background: var(--color-surface);
+}
+
+.priceHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.priceHead h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+}
+
+.priceHead a {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.priceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 19px;
+  gap: 7px var(--space-3);
+  align-items: center;
+  min-height: 73px;
+  padding: var(--space-3) 0;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.priceName {
+  display: block;
+  margin-bottom: var(--space-1);
+  font: 700 clamp(1.05rem, 2vw, 1.6rem) / 1.14 var(--font-display);
+}
+
+.description {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.price {
+  color: var(--color-sign-dark);
+  font: 650 1.03rem / 1.15 var(--font-display);
+  white-space: nowrap;
+}
+
+.arrow {
+  display: grid;
+  color: var(--color-sign-dark);
+}
+
+@media (max-width: 650px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro h1 {
+    font-size: clamp(53px, 13vw, 79px);
+  }
+
+  .workshop {
+    flex: none;
+    height: clamp(165px, 48vw, 230px);
+  }
+
+  .priceRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .arrow {
+    display: none;
+  }
+
+  .price {
+    font-size: 0.9rem;
+  }
+}

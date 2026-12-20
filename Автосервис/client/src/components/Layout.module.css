@@ -1,0 +1,52 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 36px) var(--site-gutter) var(--space-12);
+}
+
+.customer {
+  padding-bottom: var(--space-8);
+  color: var(--color-ink);
+  font-family: 'Segoe UI', var(--font);
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--site-gutter);
+}
+
+.footerInner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.footerInner a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.footerInner a:hover {
+  color: var(--color-sign);
+  text-decoration: underline;
+}

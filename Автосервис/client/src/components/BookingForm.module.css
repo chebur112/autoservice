@@ -1,0 +1,72 @@
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: end;
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: var(--radius-visit);
+  background: #27272d;
+  color: #fff;
+}
+
+.banner h2 {
+  align-self: center;
+  margin: 0;
+  color: inherit;
+  font: 750 clamp(1.45rem, 2.75vw, 2.2rem) / 1.1 var(--font-display);
+}
+
+.banner label > span {
+  color: #fff;
+}
+
+.banner input,
+.banner select {
+  min-width: 0;
+  min-height: 46px;
+}
+
+.banner select:disabled {
+  opacity: 1;
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.banner button,
+.banner :global(.buttonLink) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 46px;
+}
+
+.banner :focus-visible {
+  outline-color: #fff;
+}
+
+.banner .message {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #ffd1d6;
+}
+
+.staff {
+  grid-template-columns: 1fr auto;
+}
+
+@media (max-width: 850px) {
+  .banner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .banner:not(.staff) h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
