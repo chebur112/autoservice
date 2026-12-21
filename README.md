@@ -143,10 +143,4 @@ psql -U postgres -d autoservice -v ON_ERROR_STOP=1 -f db/autoservice_dump.sql
     └── constants/  hooks/  types/  utils/
 ```
 
-## Сдача
 
-**ZIP проекта** — команда `npm run pack` создаёт `autoservice.zip` из последнего коммита. В архив входят все файлы проекта, включая дамп `db/autoservice_dump.sql` и схему `db/schema.dbml`, и не входят `node_modules`, `dist`, `.env` и загруженные фото. Перед сборкой закоммитьте изменения, иначе скрипт предупредит, что они не попадут в архив.
-
-**ZIP схемы БД** — отдельный архив: экспорт схемы из dbdiagram.io (изображение или PDF) вместе с файлом `db/schema.dbml`.
-
-**Презентация** — сдаётся отдельным ZIP.
